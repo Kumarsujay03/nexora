@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -48,7 +48,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.arch }}-unknown-linux-musl
@@ -65,7 +65,7 @@ jobs:
         run: tests/check-install.sh dist
       - name: A tampered update is refused
         run: tests/check-update-refused.sh dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: nexora-${{ matrix.arch }}
           path: dist/
@@ -82,16 +82,16 @@ jobs:
         image: ['debian:12', 'fedora:41', 'archlinux:latest', 'opensuse/tumbleweed']
     container: ${{ matrix.image }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           name: nexora-x86_64
           path: dist
       - name: Install as a normal user
         run: |
           if command -v apt-get >/dev/null; then apt-get update -qq && apt-get install -y -qq bash tar coreutils >/dev/null
-          elif command -v dnf >/dev/null; then dnf install -y -q bash tar coreutils findutils shadow-utils >/dev/null
+          elif command -v dnf >/dev/null; then dnf install -y -q bash tar coreutils findutils shadow-utils util-linux >/dev/null
           elif command -v pacman >/dev/null; then pacman -Sy --noconfirm --needed bash tar coreutils >/dev/null
-          elif command -v zypper >/dev/null; then zypper -n -q install bash tar coreutils shadow >/dev/null
+          elif command -v zypper >/dev/null; then zypper -n -q install bash tar coreutils shadow util-linux >/dev/null
           fi
           useradd -m tester
           cp dist/*.tar.gz /home/tester/ && chown tester /home/tester/*.tar.gz
