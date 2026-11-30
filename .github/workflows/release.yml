@@ -1,0 +1,68 @@
+name: Release
+
+# Push a tag vX.Y.Z (tools/make-release.sh does it). Every CI check runs on
+# that commit first; only if all pass are the archives built, signed with the
+# release key and published, together with get-nexora.sh.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches Cargo.toml
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+          [ "${GITHUB_REF_NAME}" = "v$v" ] || { echo "tag ${GITHUB_REF_NAME} but Cargo.toml says $v"; exit 1; }
+          echo "V=$v" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nexora-*
+          path: dist
+          merge-multiple: true
+      - name: Sign
+        env:
+          NEXORA_SIGNING_KEY: ${{ secrets.NEXORA_SIGNING_KEY }}
+        run: |
+          [ -n "$NEXORA_SIGNING_KEY" ] || { echo "NEXORA_SIGNING_KEY secret is missing"; exit 1; }
+          umask 077
+          printf '%s\n' "$NEXORA_SIGNING_KEY" > "$RUNNER_TEMP/key"
+          printf 'nexora-release %s\n' "$(grep -o 'ssh-ed25519 [A-Za-z0-9+/=]*' src/update.rs | head -n1)" > "$RUNNER_TEMP/allowed"
+          for f in dist/*.tar.gz; do
+            ssh-keygen -q -Y sign -f "$RUNNER_TEMP/key" -n nexora-release "$f"
+            # the published signature must verify against the key compiled into nexora
+            ssh-keygen -Y verify -f "$RUNNER_TEMP/allowed" -I nexora-release -n nexora-release -s "$f.sig" < "$f"
+          done
+          rm -f "$RUNNER_TEMP/key"
+          sed "s/@VERSION@/$V/" get-nexora.sh > dist/get-nexora.sh
+          ls -la dist
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v h="## $V" '$0 == h {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          cat >> notes.md <<'NOTES'
+
+          ### Install
+          ```bash
+          curl -fsSL https://github.com/Kumarsujay03/nexora/releases/latest/download/get-nexora.sh | sh
+          ```
+          Already installed? It updates itself daily, or run `nexora update`.
+          Every archive is checked against its `.sha256` and signed with the Nexora release key (`.sig`).
+          NOTES
+          sed -i 's/^          //' notes.md
+          cat notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "Nexora $V" --notes-file notes.md

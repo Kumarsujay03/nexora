@@ -1,0 +1,9 @@
+{
+  "uuid": "nexora@kumarsujay03.github.io",
+  "name": "Nexora HUD",
+  "description": "Top-bar memory telemetry for the Nexora memory guard: RAM, swap, zram, stalls, top apps and recent actions, in a HUD drop-down. Requires the nexora service.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "url": "https://github.com/Kumarsujay03/nexora",
+  "version": 1,
+  "version-name": "1.0.0"
+}

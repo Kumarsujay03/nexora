@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#5ef0ff" stroke-opacity="0.06"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" x2="1">
+      <stop offset="0" stop-color="#5ef0ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#5ef0ff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#5ef0ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="#030c0f"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <g fill="none" stroke="#5ef0ff" stroke-width="3">
+    <path d="M24 64V24H64"/><path d="M1256 64V24H1216"/><path d="M24 256V296H64"/><path d="M1256 256V296H1216"/>
+  </g>
+  <g transform="translate(120 70)">
+    <path d="M90 0 L168 45 V135 L90 180 L12 135 V45 Z" fill="none" stroke="#5ef0ff" stroke-width="5"/>
+    <rect x="52" y="54" width="76" height="12" fill="#5ef0ff" opacity="0.35"/>
+    <rect x="52" y="84" width="76" height="12" fill="#5ef0ff" opacity="0.65"/>
+    <rect x="52" y="114" width="76" height="12" fill="#5ef0ff"/>
+  </g>
+  <text x="360" y="150" fill="#e6fdff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="84" font-weight="bold">NEXORA</text>
+  <text x="364" y="196" fill="#5ef0ff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="24">keeps Linux responsive when memory runs out</text>
+  <rect x="364" y="218" width="760" height="1" fill="url(#fade)"/>
+  <text x="364" y="252" fill="#bfeff5" fill-opacity="0.7" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="18">freezes the apps you are not using · never the one you are · 0.3 MB of RAM</text>
+  <g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="15" font-weight="bold">
+    <rect x="1050" y="48" width="170" height="30" fill="#ffb547" fill-opacity="0.08" stroke="#ffb547" stroke-opacity="0.7"/>
+    <text x="1135" y="68" fill="#ffb547" text-anchor="middle">RAM + SWAP 92%</text>
+  </g>
+</svg>

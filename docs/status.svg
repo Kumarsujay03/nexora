@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" width="749" height="376" viewBox="0 0 749 376">
+<rect width="749" height="376" rx="8" fill="#030c0f"/>
+<rect x="0.5" y="0.5" width="748" height="375" rx="8" fill="none" stroke="#5ef0ff" stroke-opacity="0.25"/>
+<path d="M6 20 V6 H20" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M743 20 V6 H729" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M6 356 V370 H20" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M743 356 V370 H729" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<circle cx="22" cy="22" r="5" fill="#ff4d6a" fill-opacity="0.8"/>
+<circle cx="38" cy="22" r="5" fill="#ffb547" fill-opacity="0.8"/>
+<circle cx="54" cy="22" r="5" fill="#5ef0ff" fill-opacity="0.8"/>
+<text x="374.5" y="26" fill="#bfeff5" fill-opacity="0.6" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">$ nexora status</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13.5" xml:space="preserve" style="white-space:pre">
+<text x="30.4" y="50" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">◢</text>
+<text x="47.2" y="50" fill="#e6fdff" font-weight="bold" textLength="50.4" lengthAdjust="spacingAndGlyphs">NEXORA</text>
+<text x="106.0" y="50" fill="#2f8f96" textLength="16.8" lengthAdjust="spacingAndGlyphs">//</text>
+<text x="131.2" y="50" fill="#2f8f96" textLength="50.4" lengthAdjust="spacingAndGlyphs">MEMORY</text>
+<text x="190.0" y="50" fill="#2f8f96" textLength="75.6" lengthAdjust="spacingAndGlyphs">TELEMETRY</text>
+<text x="282.4" y="50" fill="#ffb547" textLength="8.4" lengthAdjust="spacingAndGlyphs">[</text>
+<text x="299.2" y="50" fill="#ffb547" textLength="58.8" lengthAdjust="spacingAndGlyphs">DRY-RUN</text>
+<text x="366.4" y="50" fill="#ffb547" textLength="42.0" lengthAdjust="spacingAndGlyphs">until</text>
+<text x="416.8" y="50" fill="#ffb547" textLength="84.0" lengthAdjust="spacingAndGlyphs">2026-12-07</text>
+<text x="509.2" y="50" fill="#ffb547" textLength="8.4" lengthAdjust="spacingAndGlyphs">]</text>
+<text x="30.4" y="69" fill="#2f8f96" textLength="487.2" lengthAdjust="spacingAndGlyphs">──────────────────────────────────────────────────────────</text>
+<text x="47.2" y="88" fill="#2f8f96" textLength="25.2" lengthAdjust="spacingAndGlyphs">RAM</text>
+<text x="106.0" y="88" fill="#5ef0ff" textLength="168.0" lengthAdjust="spacingAndGlyphs">▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰</text>
+<text x="274.0" y="88" fill="#2f8f96" textLength="33.6" lengthAdjust="spacingAndGlyphs">▱▱▱▱</text>
+<text x="332.8" y="88" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">84.2%</text>
+<text x="400.0" y="88" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">12.5</text>
+<text x="442.0" y="88" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">/</text>
+<text x="458.8" y="88" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">14.8</text>
+<text x="500.8" y="88" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="47.2" y="107" fill="#2f8f96" textLength="33.6" lengthAdjust="spacingAndGlyphs">SWAP</text>
+<text x="106.0" y="107" fill="#5ef0ff" textLength="58.8" lengthAdjust="spacingAndGlyphs">▰▰▰▰▰▰▰</text>
+<text x="164.8" y="107" fill="#2f8f96" textLength="142.8" lengthAdjust="spacingAndGlyphs">▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱</text>
+<text x="332.8" y="107" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">30.0%</text>
+<text x="400.0" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">3.3</text>
+<text x="433.6" y="107" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">/</text>
+<text x="450.4" y="107" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">11.1</text>
+<text x="492.4" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="106.0" y="126" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">zram</text>
+<text x="148.0" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">3.3</text>
+<text x="181.6" y="126" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">/</text>
+<text x="198.4" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">7.4</text>
+<text x="232.0" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="274.0" y="126" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">holds</text>
+<text x="324.4" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">3.2</text>
+<text x="358.0" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="391.6" y="126" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">in</text>
+<text x="416.8" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">1.9</text>
+<text x="450.4" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="484.0" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">RAM</text>
+<text x="517.6" y="126" fill="#5ef0ff" textLength="33.6" lengthAdjust="spacingAndGlyphs">×1.6</text>
+<text x="576.4" y="126" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">disk</text>
+<text x="618.4" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">0.0</text>
+<text x="652.0" y="126" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">/</text>
+<text x="668.8" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">3.7</text>
+<text x="702.4" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="47.2" y="145" fill="#2f8f96" textLength="33.6" lengthAdjust="spacingAndGlyphs">LOAD</text>
+<text x="106.0" y="145" fill="#5ef0ff" textLength="126.0" lengthAdjust="spacingAndGlyphs">▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰</text>
+<text x="232.0" y="145" fill="#2f8f96" textLength="75.6" lengthAdjust="spacingAndGlyphs">▱▱▱▱▱▱▱▱▱</text>
+<text x="332.8" y="145" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">60.9%</text>
+<text x="400.0" y="145" fill="#2f8f96" textLength="33.6" lengthAdjust="spacingAndGlyphs">warn</text>
+<text x="442.0" y="145" fill="#2f8f96" textLength="16.8" lengthAdjust="spacingAndGlyphs">85</text>
+<text x="467.2" y="145" fill="#2f8f96" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="484.0" y="145" fill="#2f8f96" textLength="25.2" lengthAdjust="spacingAndGlyphs">act</text>
+<text x="517.6" y="145" fill="#2f8f96" textLength="16.8" lengthAdjust="spacingAndGlyphs">92</text>
+<text x="542.8" y="145" fill="#2f8f96" textLength="8.4" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="559.6" y="145" fill="#2f8f96" textLength="50.4" lengthAdjust="spacingAndGlyphs">rescue</text>
+<text x="618.4" y="145" fill="#2f8f96" textLength="16.8" lengthAdjust="spacingAndGlyphs">95</text>
+<text x="47.2" y="164" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">STALL</text>
+<text x="106.0" y="164" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">some</text>
+<text x="148.0" y="164" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">0.0%</text>
+<text x="198.4" y="164" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">full</text>
+<text x="240.4" y="164" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">0.0%</text>
+<text x="47.2" y="183" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">LEVEL</text>
+<text x="106.0" y="183" fill="#5ef0ff" textLength="58.8" lengthAdjust="spacingAndGlyphs">NOMINAL</text>
+<text x="190.0" y="183" fill="#5ef0ff" textLength="50.4" lengthAdjust="spacingAndGlyphs">daemon</text>
+<text x="248.8" y="183" fill="#5ef0ff" textLength="50.4" lengthAdjust="spacingAndGlyphs">online</text>
+<text x="324.4" y="183" fill="#ffb547" textLength="25.2" lengthAdjust="spacingAndGlyphs">HUD</text>
+<text x="358.0" y="183" fill="#ffb547" textLength="33.6" lengthAdjust="spacingAndGlyphs">off:</text>
+<text x="400.0" y="183" fill="#ffb547" textLength="75.6" lengthAdjust="spacingAndGlyphs">warn-only</text>
+<text x="30.4" y="202" fill="#2f8f96" textLength="487.2" lengthAdjust="spacingAndGlyphs">──────────────────────────────────────────────────────────</text>
+<text x="47.2" y="221" fill="#2f8f96" textLength="50.4" lengthAdjust="spacingAndGlyphs">RECENT</text>
+<text x="47.2" y="240" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">00:04</text>
+<text x="106.0" y="240" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">you:</text>
+<text x="148.0" y="240" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">froze</text>
+<text x="198.4" y="240" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">Demo-app</text>
+<text x="274.0" y="240" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">(~453</text>
+<text x="324.4" y="240" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">MiB)</text>
+<text x="47.2" y="259" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">00:04</text>
+<text x="106.0" y="259" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">you:</text>
+<text x="148.0" y="259" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">woke</text>
+<text x="190.0" y="259" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">Demo-app</text>
+<text x="47.2" y="278" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">00:04</text>
+<text x="106.0" y="278" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">you:</text>
+<text x="148.0" y="278" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">froze</text>
+<text x="198.4" y="278" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">Demo-app</text>
+<text x="274.0" y="278" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">(~453</text>
+<text x="324.4" y="278" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">MiB)</text>
+<text x="47.2" y="297" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">00:03</text>
+<text x="106.0" y="297" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">you:</text>
+<text x="148.0" y="297" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">woke</text>
+<text x="190.0" y="297" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">Demo-app</text>
+<text x="47.2" y="316" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">00:02</text>
+<text x="106.0" y="316" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">you:</text>
+<text x="148.0" y="316" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">froze</text>
+<text x="198.4" y="316" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">Demo-app</text>
+<text x="274.0" y="316" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">(~453</text>
+<text x="324.4" y="316" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">MiB)</text>
+<text x="47.2" y="335" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">00:02</text>
+<text x="106.0" y="335" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">you:</text>
+<text x="148.0" y="335" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">woke</text>
+<text x="190.0" y="335" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">Demo-app</text>
+</g></svg>

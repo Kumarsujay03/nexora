@@ -1,0 +1,97 @@
+/* Nexora HUD: near-black teal, cyan hairlines, corner brackets, mono type. */
+
+/* ---- panel ---- */
+.nx-panel { spacing: 5px; }
+.nx-panel-glyph { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; color: rgba(94, 240, 255, 0.85); }
+.nx-panel-bars { spacing: 2px; }
+.nx-mini-track { background-color: rgba(94, 240, 255, 0.16); }
+.nx-mini-fill { background-color: #5ef0ff; }
+.nx-mini-fill.warn { background-color: #ffb547; }
+.nx-mini-fill.crit { background-color: #ff4d6a; }
+.nx-panel-pct { font-family: "DejaVu Sans Mono", monospace; font-size: 11px; font-weight: bold; color: #5ef0ff; min-width: 30px; }
+.nx-panel-pct.warn { color: #ffb547; }
+.nx-panel-pct.crit { color: #ff4d6a; }
+.nx-alert .nx-panel-glyph { color: #ff4d6a; }
+
+/* ---- drop-down shell ---- */
+.nx-menu .popup-menu-content {
+  background-color: rgba(3, 12, 15, 0.97);
+  border: 1px solid rgba(94, 240, 255, 0.28);
+  border-radius: 3px;
+  padding: 6px;
+  box-shadow: 0 0 18px rgba(94, 240, 255, 0.10);
+}
+.nx-item, .nx-item:hover, .nx-item:focus, .nx-item:active { background-color: transparent; padding: 0; }
+.nx-frame { min-width: 430px; }
+.nx-hud {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 11px;
+  color: #bfeff5;
+  padding: 12px 14px 10px 14px;
+  spacing: 6px;
+  background-image: none;
+  border: 1px solid rgba(94, 240, 255, 0.10);
+}
+
+/* corner brackets */
+.nx-corner { width: 12px; height: 12px; border-color: #5ef0ff; }
+.nx-corner.tl { border-top-width: 2px; border-left-width: 2px; }
+.nx-corner.tr { border-top-width: 2px; border-right-width: 2px; }
+.nx-corner.bl { border-bottom-width: 2px; border-left-width: 2px; }
+.nx-corner.br { border-bottom-width: 2px; border-right-width: 2px; }
+
+/* header */
+.nx-head { spacing: 8px; }
+.nx-title { font-weight: bold; font-size: 13px; color: #e6fdff; }
+.nx-sub { color: rgba(94, 240, 255, 0.55); font-size: 10px; }
+.nx-chip { font-size: 10px; font-weight: bold; padding: 1px 7px; border: 1px solid; border-radius: 2px; }
+.nx-chip.ok { color: #5ef0ff; border-color: rgba(94, 240, 255, 0.6); background-color: rgba(94, 240, 255, 0.08); }
+.nx-chip.warn { color: #ffb547; border-color: rgba(255, 181, 71, 0.6); background-color: rgba(255, 181, 71, 0.08); }
+.nx-chip.crit { color: #ff4d6a; border-color: rgba(255, 77, 106, 0.6); background-color: rgba(255, 77, 106, 0.08); }
+.nx-rule { height: 1px; background-color: rgba(94, 240, 255, 0.22); margin: 2px 0; }
+
+/* gauges */
+.nx-row { spacing: 10px; }
+.nx-key { width: 46px; color: rgba(94, 240, 255, 0.6); font-size: 10px; }
+.nx-val { color: #e6fdff; min-width: 120px; }
+.nx-segbar { spacing: 2px; }
+.nx-seg { width: 7px; height: 10px; }
+.nx-seg.off { background-color: rgba(94, 240, 255, 0.09); }
+.nx-seg.ok { background-color: #5ef0ff; }
+.nx-seg.warn { background-color: #ffb547; }
+.nx-seg.crit { background-color: #ff4d6a; }
+.nx-detail { color: rgba(191, 239, 245, 0.65); font-size: 10px; padding-left: 56px; }
+
+/* sections */
+.nx-section { spacing: 8px; margin-top: 6px; }
+.nx-section-text { color: #5ef0ff; font-size: 10px; }
+.nx-section-line { height: 1px; background-color: rgba(94, 240, 255, 0.18); }
+
+/* app rows */
+.nx-app { spacing: 8px; padding: 1px 0; }
+.nx-app-name { width: 110px; color: #e6fdff; }
+.nx-appbar-track { background-color: rgba(94, 240, 255, 0.10); }
+.nx-appbar-fill { background-color: #5ef0ff; }
+.nx-appbar-fill.dim { background-color: rgba(94, 240, 255, 0.40); }
+.nx-app-size { width: 46px; text-align: right; color: #bfeff5; }
+.nx-tag { color: rgba(255, 181, 71, 0.75); font-size: 9px; }
+.nx-tag.frozen { color: #8fb8ff; }
+.nx-tag.focus { color: #5ef0ff; }
+.nx-appbar-fill.frozen { background-color: #8fb8ff; }
+.nx-btn {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 9px; font-weight: bold;
+  color: #5ef0ff; padding: 1px 6px; border-radius: 2px;
+  border: 1px solid rgba(94, 240, 255, 0.45);
+  background-color: rgba(94, 240, 255, 0.05);
+}
+.nx-btn:hover, .nx-btn:focus { background-color: rgba(94, 240, 255, 0.20); color: #e6fdff; }
+.nx-btn.danger { color: #ff8095; border-color: rgba(255, 77, 106, 0.45); background-color: rgba(255, 77, 106, 0.05); }
+.nx-btn.danger:hover, .nx-btn.danger:focus { background-color: rgba(255, 77, 106, 0.22); color: #ffe3e8; }
+.nx-btn.armed { color: #03100f; background-color: #ff4d6a; border-color: #ff4d6a; }
+.nx-btn.wide { padding: 3px 10px; font-size: 10px; }
+
+/* events + footer */
+.nx-event { color: rgba(191, 239, 245, 0.8); font-size: 10px; }
+.nx-foot { spacing: 8px; margin-top: 2px; }
+.nx-stamp { color: rgba(94, 240, 255, 0.45); font-size: 9px; }

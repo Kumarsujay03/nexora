@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">
+  <rect width="960" height="300" rx="8" fill="#030c0f"/>
+  <text x="40" y="44" fill="#5ef0ff" font-size="14">▸ OVERALL MEMORY = (RAM USED + SWAP USED) / (RAM + SWAP)</text>
+  <!-- scale -->
+  <rect x="40" y="70" width="880" height="14" fill="#5ef0ff" fill-opacity="0.08"/>
+  <rect x="40" y="70" width="748" height="14" fill="#5ef0ff" fill-opacity="0.55"/>
+  <rect x="788" y="70" width="62" height="14" fill="#ffb547"/>
+  <rect x="850" y="70" width="27" height="14" fill="#ff7a59"/>
+  <rect x="877" y="70" width="43" height="14" fill="#ff4d6a"/>
+  <g fill="#bfeff5" fill-opacity="0.6" font-size="12" text-anchor="middle">
+    <text x="40" y="104">0%</text><text x="788" y="104">85</text><text x="850" y="104">92</text><text x="877" y="104">95</text><text x="920" y="104">100</text>
+  </g>
+  <!-- cards -->
+  <g font-size="13">
+    <rect x="40" y="130" width="280" height="140" fill="none" stroke="#ffb547" stroke-opacity="0.7"/>
+    <text x="58" y="160" fill="#ffb547" font-size="18" font-weight="bold">WARN 85%</text>
+    <text x="58" y="190" fill="#bfeff5">One notification with</text>
+    <text x="58" y="210" fill="#bfeff5">[Freeze X] [Close Y] buttons.</text>
+    <text x="58" y="240" fill="#bfeff5" fill-opacity="0.6">Click it to open the HUD.</text>
+
+    <rect x="340" y="130" width="280" height="140" fill="none" stroke="#ff7a59" stroke-opacity="0.8"/>
+    <text x="358" y="160" fill="#ff7a59" font-size="18" font-weight="bold">ACT 92%</text>
+    <text x="358" y="190" fill="#bfeff5">Freeze the heaviest app</text>
+    <text x="358" y="210" fill="#bfeff5">you are NOT using.</text>
+    <text x="358" y="240" fill="#bfeff5" fill-opacity="0.6">Nothing lost; click to wake.</text>
+
+    <rect x="640" y="130" width="280" height="140" fill="none" stroke="#ff4d6a" stroke-opacity="0.8"/>
+    <text x="658" y="160" fill="#ff4d6a" font-size="18" font-weight="bold">RESCUE 95%</text>
+    <text x="658" y="190" fill="#bfeff5">Close an app you are not</text>
+    <text x="658" y="210" fill="#bfeff5">using, frozen ones first.</text>
+    <text x="658" y="240" fill="#bfeff5" fill-opacity="0.6">Never browsers (default).</text>
+  </g>
+</svg>

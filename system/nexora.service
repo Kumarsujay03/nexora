@@ -1,0 +1,18 @@
+[Unit]
+Description=Nexora memory guard (freezes apps you are not using before RAM + swap run out)
+Documentation=https://github.com/Kumarsujay03/nexora
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/nexora daemon
+Restart=on-failure
+RestartSec=5
+# Nexora must never become the problem: hard cap, and never swapped out.
+MemoryMax=24M
+MemorySwapMax=0
+TasksMax=16
+
+[Install]
+WantedBy=graphical-session.target

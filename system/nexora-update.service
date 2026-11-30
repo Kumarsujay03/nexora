@@ -1,0 +1,10 @@
+[Unit]
+Description=Nexora self-update (verified GitHub release)
+Documentation=https://github.com/Kumarsujay03/nexora
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/nexora update --auto
+Nice=10
+TimeoutStartSec=10min

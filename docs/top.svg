@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" width="657" height="243" viewBox="0 0 657 243">
+<rect width="657" height="243" rx="8" fill="#030c0f"/>
+<rect x="0.5" y="0.5" width="656" height="242" rx="8" fill="none" stroke="#5ef0ff" stroke-opacity="0.25"/>
+<path d="M6 20 V6 H20" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M651 20 V6 H637" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M6 223 V237 H20" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M651 223 V237 H637" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<circle cx="22" cy="22" r="5" fill="#ff4d6a" fill-opacity="0.8"/>
+<circle cx="38" cy="22" r="5" fill="#ffb547" fill-opacity="0.8"/>
+<circle cx="54" cy="22" r="5" fill="#5ef0ff" fill-opacity="0.8"/>
+<text x="328.5" y="26" fill="#bfeff5" fill-opacity="0.6" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">$ nexora top</text>
+<g font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="13.5" xml:space="preserve" style="white-space:pre">
+<text x="30.4" y="50" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">◢</text>
+<text x="47.2" y="50" fill="#e6fdff" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">TOP</text>
+<text x="80.8" y="50" fill="#e6fdff" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">CONSUMERS</text>
+<text x="47.2" y="69" fill="#2f8f96" textLength="25.2" lengthAdjust="spacingAndGlyphs">APP</text>
+<text x="257.2" y="69" fill="#2f8f96" textLength="25.2" lengthAdjust="spacingAndGlyphs">RAM</text>
+<text x="332.8" y="69" fill="#2f8f96" textLength="33.6" lengthAdjust="spacingAndGlyphs">SWAP</text>
+<text x="408.4" y="69" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">TOTAL</text>
+<text x="47.2" y="88" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">Edge</text>
+<text x="223.6" y="88" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">2.3</text>
+<text x="257.2" y="88" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="307.6" y="88" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">619</text>
+<text x="341.2" y="88" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="391.6" y="88" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">2.9</text>
+<text x="425.2" y="88" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="467.2" y="88" fill="#5ef0ff" textLength="84.0" lengthAdjust="spacingAndGlyphs">▰▰▰▰▰▰▰▰▰▰</text>
+<text x="559.6" y="88" fill="#5ef0ff" textLength="58.8" lengthAdjust="spacingAndGlyphs">browser</text>
+<text x="47.2" y="107" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">Claude</text>
+<text x="223.6" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">2.2</text>
+<text x="257.2" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="307.6" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">334</text>
+<text x="341.2" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="391.6" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">2.5</text>
+<text x="425.2" y="107" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="467.2" y="107" fill="#5ef0ff" textLength="75.6" lengthAdjust="spacingAndGlyphs">▰▰▰▰▰▰▰▰▰</text>
+<text x="542.8" y="107" fill="#2f8f96" textLength="8.4" lengthAdjust="spacingAndGlyphs">▱</text>
+<text x="559.6" y="107" fill="#ffb547" textLength="75.6" lengthAdjust="spacingAndGlyphs">protected</text>
+<text x="47.2" y="126" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">Brave</text>
+<text x="223.6" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">700</text>
+<text x="257.2" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="307.6" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">358</text>
+<text x="341.2" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="391.6" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">1.0</text>
+<text x="425.2" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
+<text x="467.2" y="126" fill="#5ef0ff" textLength="33.6" lengthAdjust="spacingAndGlyphs">▰▰▰▰</text>
+<text x="500.8" y="126" fill="#2f8f96" textLength="50.4" lengthAdjust="spacingAndGlyphs">▱▱▱▱▱▱</text>
+<text x="559.6" y="126" fill="#5ef0ff" textLength="58.8" lengthAdjust="spacingAndGlyphs">browser</text>
+<text x="47.2" y="145" fill="#bfeff5" textLength="100.8" lengthAdjust="spacingAndGlyphs">Demo-browser</text>
+<text x="223.6" y="145" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">931</text>
+<text x="257.2" y="145" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="324.4" y="145" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="341.2" y="145" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="391.6" y="145" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">931</text>
+<text x="425.2" y="145" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="467.2" y="145" fill="#5ef0ff" textLength="25.2" lengthAdjust="spacingAndGlyphs">▰▰▰</text>
+<text x="492.4" y="145" fill="#2f8f96" textLength="58.8" lengthAdjust="spacingAndGlyphs">▱▱▱▱▱▱▱</text>
+<text x="47.2" y="164" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">Demo-app</text>
+<text x="223.6" y="164" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">453</text>
+<text x="257.2" y="164" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="324.4" y="164" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="341.2" y="164" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="391.6" y="164" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">453</text>
+<text x="425.2" y="164" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="467.2" y="164" fill="#5ef0ff" textLength="16.8" lengthAdjust="spacingAndGlyphs">▰▰</text>
+<text x="484.0" y="164" fill="#2f8f96" textLength="67.2" lengthAdjust="spacingAndGlyphs">▱▱▱▱▱▱▱▱</text>
+<text x="559.6" y="164" fill="#ffb547" textLength="50.4" lengthAdjust="spacingAndGlyphs">FROZEN</text>
+<text x="47.2" y="183" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">Firefox</text>
+<text x="223.6" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">190</text>
+<text x="257.2" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="324.4" y="183" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="341.2" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="391.6" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">190</text>
+<text x="425.2" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="467.2" y="183" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">▰</text>
+<text x="475.6" y="183" fill="#2f8f96" textLength="75.6" lengthAdjust="spacingAndGlyphs">▱▱▱▱▱▱▱▱▱</text>
+<text x="559.6" y="183" fill="#5ef0ff" textLength="58.8" lengthAdjust="spacingAndGlyphs">browser</text>
+<text x="47.2" y="202" fill="#bfeff5" textLength="100.8" lengthAdjust="spacingAndGlyphs">Bt-mic-guard</text>
+<text x="232.0" y="202" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">14</text>
+<text x="257.2" y="202" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="324.4" y="202" fill="#bfeff5" textLength="8.4" lengthAdjust="spacingAndGlyphs">2</text>
+<text x="341.2" y="202" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="400.0" y="202" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">16</text>
+<text x="425.2" y="202" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">MiB</text>
+<text x="467.2" y="202" fill="#2f8f96" textLength="84.0" lengthAdjust="spacingAndGlyphs">▱▱▱▱▱▱▱▱▱▱</text>
+<text x="559.6" y="202" fill="#2f8f96" textLength="58.8" lengthAdjust="spacingAndGlyphs">service</text>
+</g></svg>

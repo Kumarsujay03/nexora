@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format
+        run: cargo fmt --check
+      - name: Lint
+        run: cargo clippy --release -- -D warnings
+      - name: Unit tests
+        run: cargo test --release
+      - name: Shell scripts
+        run: shellcheck install.sh uninstall.sh get-nexora.sh system/*.sh tools/*.sh tests/*.sh
+      - name: GNOME extension
+        run: |
+          cp extension/*/extension.js "$RUNNER_TEMP/extension.mjs"
+          node --check "$RUNNER_TEMP/extension.mjs"
+          python3 -m json.tool extension/*/metadata.json > /dev/null
+      - name: Version and changelog agree
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+          grep -qx "## $v" CHANGELOG.md || { echo "CHANGELOG.md has no '## $v' entry"; exit 1; }
+
+  build:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            os: ubuntu-24.04
+          - arch: aarch64
+            os: ubuntu-24.04-arm
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.arch }}-unknown-linux-musl
+      - name: Static build
+        run: |
+          cargo build --release --target ${{ matrix.arch }}-unknown-linux-musl
+          file target/${{ matrix.arch }}-unknown-linux-musl/release/nexora | grep -q 'static'
+      - name: Package
+        run: |
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)
+          tools/package.sh "$v" ${{ matrix.arch }} target/${{ matrix.arch }}-unknown-linux-musl/release/nexora dist
+          ls -la dist
+      - name: Install, use and uninstall in a fresh home
+        run: tests/check-install.sh dist
+      - name: A tampered update is refused
+        run: tests/check-update-refused.sh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexora-${{ matrix.arch }}
+          path: dist/
+          retention-days: 7
+
+  distros:
+    # the static x86_64 build must install and run on other distributions too
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:12', 'fedora:41', 'archlinux:latest', 'opensuse/tumbleweed']
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexora-x86_64
+          path: dist
+      - name: Install as a normal user
+        run: |
+          if command -v apt-get >/dev/null; then apt-get update -qq && apt-get install -y -qq bash tar coreutils >/dev/null
+          elif command -v dnf >/dev/null; then dnf install -y -q bash tar coreutils findutils shadow-utils >/dev/null
+          elif command -v pacman >/dev/null; then pacman -Sy --noconfirm --needed bash tar coreutils >/dev/null
+          elif command -v zypper >/dev/null; then zypper -n -q install bash tar coreutils shadow >/dev/null
+          fi
+          useradd -m tester
+          cp dist/*.tar.gz /home/tester/ && chown tester /home/tester/*.tar.gz
+          su tester -c 'cd ~ && tar -xzf nexora-*-x86_64.tar.gz && bash nexora-*/install.sh --no-service \
+            && ~/.local/bin/nexora version && ~/.local/bin/nexora top > /dev/null \
+            && NO_COLOR=1 ~/.local/bin/nexora status | head -5 && test -f ~/.config/nexora/nexora.conf \
+            && bash ~/.local/share/nexora/uninstall.sh --purge && test ! -e ~/.local/bin/nexora'
