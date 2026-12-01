@@ -1,97 +1,205 @@
-/* Nexora HUD: near-black teal, cyan hairlines, corner brackets, mono type. */
+/* Nexora HUD, theme "Aurora" (soft): deep slate, muted teal / gold / rose, rounded
+   everywhere (20 px card, 14 px rows, pill buttons), boxy segmented gauges.
+   Palette: slate #151C20, row #1B2429, track #263238, text #E3EBEE, sub #8C9BA3,
+   teal #5FB3A8, sage-teal #9CC49A, gold #D9B562, rose #D9767F, ice #93B4D6. */
 
-/* ---- panel ---- */
-.nx-panel { spacing: 5px; }
-.nx-panel-glyph { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; color: rgba(94, 240, 255, 0.85); }
-.nx-panel-bars { spacing: 2px; }
-.nx-mini-track { background-color: rgba(94, 240, 255, 0.16); }
-.nx-mini-fill { background-color: #5ef0ff; }
-.nx-mini-fill.warn { background-color: #ffb547; }
-.nx-mini-fill.crit { background-color: #ff4d6a; }
-.nx-panel-pct { font-family: "DejaVu Sans Mono", monospace; font-size: 11px; font-weight: bold; color: #5ef0ff; min-width: 30px; }
-.nx-panel-pct.warn { color: #ffb547; }
-.nx-panel-pct.crit { color: #ff4d6a; }
-.nx-alert .nx-panel-glyph { color: #ff4d6a; }
+/* ---- top-bar pill ---- */
+/* one shape only: switch off GNOME's own panel-button highlight for Nexora's button */
+#panel .panel-button.nx-button,
+#panel .panel-button.nx-button:focus,
+#panel .panel-button.nx-button:hover,
+#panel .panel-button.nx-button:active,
+#panel .panel-button.nx-button:checked,
+#panel .panel-button.nx-button:active:hover,
+#panel .panel-button.nx-button:checked:hover {
+  box-shadow: none;
+  background-color: transparent;
+  -natural-hpadding: 2px;
+  -minimum-hpadding: 2px;
+}
+#panel .panel-button.nx-button:hover .nx-pill,
+#panel .panel-button.nx-button:focus .nx-pill { background-color: rgba(255, 255, 255, 0.17); }
+#panel .panel-button.nx-button:active .nx-pill,
+#panel .panel-button.nx-button:checked .nx-pill { background-color: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.16); }
+.nx-pill {
+  spacing: 6px;
+  padding: 3px 10px 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition-duration: 150ms;
+}
+.nx-pill-icon { icon-size: 16px; color: #5FB3A8; }
+.nx-pill-icon.nx-warn { color: #D9B562; }
+.nx-pill-icon.nx-crit { color: #D9767F; }
+.nx-pill-icon.nx-off { color: #5A666D; }
+.nx-pill .nx-cells { spacing: 2px; }
+.nx-pill-cell { width: 4px; height: 11px; border-radius: 2px; transition-duration: 180ms; }
+.nx-pill-key { font-family: "Inter", "Cantarell", sans-serif; font-size: 9.5px; font-weight: 600; color: #8C9BA3; }
+.nx-pill-key2 { margin-left: 4px; }
+.nx-pill.nx-dusk .nx-pill-key { color: #9297A6; }
+.nx-pill-pct {
+  font-family: "Inter", "Cantarell", sans-serif;
+  font-feature-settings: "tnum";
+  font-size: 11.5px; font-weight: 600; color: #E3EBEE; min-width: 28px;
+}
 
 /* ---- drop-down shell ---- */
 .nx-menu .popup-menu-content {
-  background-color: rgba(3, 12, 15, 0.97);
-  border: 1px solid rgba(94, 240, 255, 0.28);
-  border-radius: 3px;
-  padding: 6px;
-  box-shadow: 0 0 18px rgba(94, 240, 255, 0.10);
+  /* frosted glass: a translucent tint over a background blur, with a soft light edge */
+  background-color: rgba(17, 25, 29, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-top-color: rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.nx-item, .nx-item:hover, .nx-item:focus, .nx-item:active { background-color: transparent; padding: 0; }
-.nx-frame { min-width: 430px; }
-.nx-hud {
-  font-family: "DejaVu Sans Mono", monospace;
-  font-size: 11px;
-  color: #bfeff5;
-  padding: 12px 14px 10px 14px;
-  spacing: 6px;
-  background-image: none;
-  border: 1px solid rgba(94, 240, 255, 0.10);
-}
+.nx-item, .nx-item:hover, .nx-item:focus, .nx-item:active { background-color: transparent; padding: 0; border-radius: 20px; }
 
-/* corner brackets */
-.nx-corner { width: 12px; height: 12px; border-color: #5ef0ff; }
-.nx-corner.tl { border-top-width: 2px; border-left-width: 2px; }
-.nx-corner.tr { border-top-width: 2px; border-right-width: 2px; }
-.nx-corner.bl { border-bottom-width: 2px; border-left-width: 2px; }
-.nx-corner.br { border-bottom-width: 2px; border-right-width: 2px; }
+.nx-card {
+  width: 404px;
+  padding: 18px 18px 14px 18px;
+  spacing: 14px;
+  font-family: "Inter", "Cantarell", sans-serif;
+  color: #E3EBEE;
+}
 
 /* header */
-.nx-head { spacing: 8px; }
-.nx-title { font-weight: bold; font-size: 13px; color: #e6fdff; }
-.nx-sub { color: rgba(94, 240, 255, 0.55); font-size: 10px; }
-.nx-chip { font-size: 10px; font-weight: bold; padding: 1px 7px; border: 1px solid; border-radius: 2px; }
-.nx-chip.ok { color: #5ef0ff; border-color: rgba(94, 240, 255, 0.6); background-color: rgba(94, 240, 255, 0.08); }
-.nx-chip.warn { color: #ffb547; border-color: rgba(255, 181, 71, 0.6); background-color: rgba(255, 181, 71, 0.08); }
-.nx-chip.crit { color: #ff4d6a; border-color: rgba(255, 77, 106, 0.6); background-color: rgba(255, 77, 106, 0.08); }
-.nx-rule { height: 1px; background-color: rgba(94, 240, 255, 0.22); margin: 2px 0; }
+.nx-head { spacing: 10px; }
+.nx-logo { width: 32px; height: 32px; border-radius: 10px; background-color: rgba(95, 179, 168, 0.14); }
+.nx-logo-icon { icon-size: 20px; color: #5FB3A8; }
+.nx-title { font-size: 15px; font-weight: 600; color: #E3EBEE; }
+.nx-subtitle { font-size: 11px; color: #8C9BA3; }
+.nx-chip { font-size: 11px; font-weight: 500; padding: 4px 11px; border-radius: 999px; }
+.nx-chip.nx-ok { color: #8FD1C6; background-color: rgba(95, 179, 168, 0.14); }
+.nx-chip.nx-warn { color: #E6C77E; background-color: rgba(217, 181, 98, 0.14); }
+.nx-chip.nx-crit { color: #E89AA1; background-color: rgba(217, 118, 127, 0.14); }
 
-/* gauges */
-.nx-row { spacing: 10px; }
-.nx-key { width: 46px; color: rgba(94, 240, 255, 0.6); font-size: 10px; }
-.nx-val { color: #e6fdff; min-width: 120px; }
-.nx-segbar { spacing: 2px; }
-.nx-seg { width: 7px; height: 10px; }
-.nx-seg.off { background-color: rgba(94, 240, 255, 0.09); }
-.nx-seg.ok { background-color: #5ef0ff; }
-.nx-seg.warn { background-color: #ffb547; }
-.nx-seg.crit { background-color: #ff4d6a; }
-.nx-detail { color: rgba(191, 239, 245, 0.65); font-size: 10px; padding-left: 56px; }
+/* hero: dial + gauges */
+.nx-hero { spacing: 16px; }
+.nx-dial-pct { font-size: 22px; font-weight: 600; color: #E3EBEE; font-feature-settings: "tnum"; }
+.nx-dial-cap { font-size: 10.5px; color: #8C9BA3; }
+.nx-gauges { spacing: 11px; }
+.nx-gauge { spacing: 5px; }
+.nx-gauge-key { font-size: 11.5px; font-weight: 500; color: #8C9BA3; }
+.nx-gauge-val { font-size: 11.5px; font-weight: 500; color: #E3EBEE; font-feature-settings: "tnum"; }
+.nx-cells { spacing: 2px; }
+.nx-cell { width: 10px; height: 12px; border-radius: 3px; transition-duration: 180ms; }
+
+/* chips */
+.nx-chips { spacing: 6px; }
+.nx-chip2 { font-size: 10.5px; color: #93A3AA; padding: 4px 10px; border-radius: 999px; background-color: rgba(255, 255, 255, 0.06); }
+.nx-chip2.nx-ok { color: #8FD1C6; }
+.nx-chip2.nx-warn { color: #E6C77E; }
 
 /* sections */
-.nx-section { spacing: 8px; margin-top: 6px; }
-.nx-section-text { color: #5ef0ff; font-size: 10px; }
-.nx-section-line { height: 1px; background-color: rgba(94, 240, 255, 0.18); }
+.nx-section { font-size: 11.5px; font-weight: 600; color: #8C9BA3; margin-top: 2px; }
 
 /* app rows */
-.nx-app { spacing: 8px; padding: 1px 0; }
-.nx-app-name { width: 110px; color: #e6fdff; }
-.nx-appbar-track { background-color: rgba(94, 240, 255, 0.10); }
-.nx-appbar-fill { background-color: #5ef0ff; }
-.nx-appbar-fill.dim { background-color: rgba(94, 240, 255, 0.40); }
-.nx-app-size { width: 46px; text-align: right; color: #bfeff5; }
-.nx-tag { color: rgba(255, 181, 71, 0.75); font-size: 9px; }
-.nx-tag.frozen { color: #8fb8ff; }
-.nx-tag.focus { color: #5ef0ff; }
-.nx-appbar-fill.frozen { background-color: #8fb8ff; }
-.nx-btn {
-  font-family: "DejaVu Sans Mono", monospace;
-  font-size: 9px; font-weight: bold;
-  color: #5ef0ff; padding: 1px 6px; border-radius: 2px;
-  border: 1px solid rgba(94, 240, 255, 0.45);
-  background-color: rgba(94, 240, 255, 0.05);
+.nx-list { spacing: 7px; }
+.nx-row {
+  spacing: 11px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition-duration: 200ms;
 }
-.nx-btn:hover, .nx-btn:focus { background-color: rgba(94, 240, 255, 0.20); color: #e6fdff; }
-.nx-btn.danger { color: #ff8095; border-color: rgba(255, 77, 106, 0.45); background-color: rgba(255, 77, 106, 0.05); }
-.nx-btn.danger:hover, .nx-btn.danger:focus { background-color: rgba(255, 77, 106, 0.22); color: #ffe3e8; }
-.nx-btn.armed { color: #03100f; background-color: #ff4d6a; border-color: #ff4d6a; }
-.nx-btn.wide { padding: 3px 10px; font-size: 10px; }
+.nx-row-frozen { background-color: rgba(147, 180, 214, 0.07); }
+.nx-avatar { width: 30px; height: 30px; border-radius: 10px; background-color: rgba(255, 255, 255, 0.07); }
+.nx-row-frozen .nx-avatar { background-color: rgba(147, 180, 214, 0.18); }
+.nx-avatar-text { font-size: 13px; font-weight: 600; color: #B9CBD2; }
+.nx-row-frozen .nx-avatar-text { color: #93B4D6; }
+.nx-row-mid { spacing: 6px; }
+.nx-row-top { spacing: 7px; }
+.nx-row-name { font-size: 12.5px; font-weight: 500; color: #E3EBEE; }
+.nx-row-size { font-size: 11.5px; color: #8C9BA3; font-feature-settings: "tnum"; }
+.nx-app-cell { width: 8px; height: 6px; border-radius: 2px; transition-duration: 180ms; }
+.nx-tag { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 999px; }
+.nx-tag-ok { color: #8FD1C6; background-color: rgba(95, 179, 168, 0.14); }
+.nx-tag-frozen { color: #A9C4E0; background-color: rgba(147, 180, 214, 0.16); }
+.nx-tag-muted { color: #93A3AA; background-color: rgba(255, 255, 255, 0.07); }
 
-/* events + footer */
-.nx-event { color: rgba(191, 239, 245, 0.8); font-size: 10px; }
-.nx-foot { spacing: 8px; margin-top: 2px; }
-.nx-stamp { color: rgba(94, 240, 255, 0.45); font-size: 9px; }
+/* buttons */
+.nx-btn {
+  font-family: "Inter", "Cantarell", sans-serif;
+  font-size: 11px; font-weight: 500;
+  color: #D5E0E4;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  transition-duration: 120ms;
+}
+.nx-btn:hover, .nx-btn:focus { background-color: rgba(255, 255, 255, 0.15); color: #F2F6F7; }
+.nx-btn-danger { color: #E89AA1; background-color: rgba(217, 118, 127, 0.12); }
+.nx-btn-danger:hover, .nx-btn-danger:focus { background-color: rgba(217, 118, 127, 0.24); color: #F6D3D6; }
+.nx-btn.nx-armed { color: #10171A; background-color: #D9767F; }
+.nx-btn-wide { padding: 6px 14px; font-size: 11.5px; }
+
+/* activity */
+.nx-event { spacing: 9px; }
+.nx-event-dot { width: 6px; height: 6px; border-radius: 3px; background-color: #5FB3A8; }
+.nx-event-dot.nx-warn { background-color: #D9B562; }
+.nx-event-dot.nx-crit { background-color: #D9767F; }
+.nx-event-dot.nx-frozen { background-color: #93B4D6; }
+.nx-event-time { font-size: 11px; color: #8C9BA3; font-feature-settings: "tnum"; }
+.nx-event-text { font-size: 11.5px; color: #CFDADE; }
+
+/* footer */
+.nx-foot { spacing: 8px; padding-top: 2px; }
+.nx-stamp { font-size: 10.5px; color: #7D8C93; font-feature-settings: "tnum"; }
+
+/* ---- Dusk hero (big number + capsule) ---- */
+.nx-big { spacing: 6px; min-width: 104px; }
+.nx-big-num { spacing: 3px; }
+.nx-big-pct { font-size: 40px; font-weight: 600; color: #ECEDF2; font-feature-settings: "tnum"; }
+.nx-big-unit { font-size: 16px; font-weight: 500; color: #9297A6; padding-bottom: 7px; }
+.nx-capsule-cell { width: 8px; height: 14px; border-radius: 4px; transition-duration: 180ms; }
+.nx-big .nx-cells { spacing: 2px; }
+
+/* ================= theme: Dusk (Daylight's layout on dark charcoal) =================
+   charcoal #181A20, row #20232B, track #2B2F3A, text #ECEDF2, sub #9297A6,
+   tangerine #EE8A4E, green #49B48A, amber #E2A646, red #DE5F66, ice #79A8D6 */
+.nx-pill.nx-dusk .nx-pill-icon { color: #EE8A4E; }
+.nx-pill.nx-dusk .nx-pill-icon.nx-warn { color: #E2A646; }
+.nx-pill.nx-dusk .nx-pill-icon.nx-crit { color: #DE5F66; }
+.nx-pill.nx-dusk .nx-pill-icon.nx-off { color: #5F6472; }
+.nx-pill.nx-dusk .nx-pill-pct { color: #ECEDF2; }
+
+.nx-menu.nx-dusk .popup-menu-content {
+  background-color: rgba(22, 23, 29, 0.62);
+  border-color: rgba(255, 255, 255, 0.10);
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+.nx-dusk .nx-card { color: #ECEDF2; }
+.nx-dusk .nx-logo { background-color: rgba(238, 138, 78, 0.14); }
+.nx-dusk .nx-logo-icon { color: #EE8A4E; }
+.nx-dusk .nx-title, .nx-dusk .nx-gauge-val, .nx-dusk .nx-row-name, .nx-dusk .nx-dial-pct { color: #ECEDF2; }
+.nx-dusk .nx-subtitle, .nx-dusk .nx-gauge-key, .nx-dusk .nx-section, .nx-dusk .nx-row-size,
+.nx-dusk .nx-event-time, .nx-dusk .nx-dial-cap, .nx-dusk .nx-chip2 { color: #9297A6; }
+.nx-dusk .nx-chip.nx-ok { color: #F2B183; background-color: rgba(238, 138, 78, 0.14); }
+.nx-dusk .nx-chip.nx-warn { color: #EDC27A; background-color: rgba(226, 166, 70, 0.14); }
+.nx-dusk .nx-chip.nx-crit { color: #EE959A; background-color: rgba(222, 95, 102, 0.14); }
+.nx-dusk .nx-chip2 { background-color: rgba(255, 255, 255, 0.06); }
+.nx-dusk .nx-chip2.nx-ok { color: #7FCBAA; }
+.nx-dusk .nx-chip2.nx-warn { color: #EDC27A; }
+.nx-dusk .nx-row { background-color: rgba(255, 255, 255, 0.05); }
+.nx-dusk .nx-row-frozen { background-color: rgba(121, 168, 214, 0.07); }
+.nx-dusk .nx-avatar { background-color: rgba(238, 138, 78, 0.14); }
+.nx-dusk .nx-avatar-text { color: #F2B183; }
+.nx-dusk .nx-row-frozen .nx-avatar { background-color: rgba(121, 168, 214, 0.16); }
+.nx-dusk .nx-row-frozen .nx-avatar-text { color: #79A8D6; }
+.nx-dusk .nx-tag-ok { color: #7FCBAA; background-color: rgba(73, 180, 138, 0.14); }
+.nx-dusk .nx-tag-frozen { color: #9FC0E2; background-color: rgba(121, 168, 214, 0.16); }
+.nx-dusk .nx-tag-muted { color: #9DA2B0; background-color: rgba(255, 255, 255, 0.07); }
+.nx-dusk .nx-btn { color: #E2E4EA; background-color: rgba(255, 255, 255, 0.08); }
+.nx-dusk .nx-btn:hover, .nx-dusk .nx-btn:focus { background-color: rgba(255, 255, 255, 0.15); color: #F6F7F9; }
+.nx-dusk .nx-btn-danger { color: #EE959A; background-color: rgba(222, 95, 102, 0.12); }
+.nx-dusk .nx-btn-danger:hover, .nx-dusk .nx-btn-danger:focus { background-color: rgba(222, 95, 102, 0.24); color: #F8D7D9; }
+.nx-dusk .nx-btn.nx-armed { color: #16171D; background-color: #DE5F66; }
+.nx-dusk .nx-event-dot { background-color: #49B48A; }
+.nx-dusk .nx-event-dot.nx-warn { background-color: #E2A646; }
+.nx-dusk .nx-event-dot.nx-crit { background-color: #DE5F66; }
+.nx-dusk .nx-event-dot.nx-frozen { background-color: #79A8D6; }
+.nx-dusk .nx-event-text { color: #D3D6DE; }
+.nx-dusk .nx-stamp { color: #7E8392; }

@@ -260,7 +260,13 @@ pub fn run(args: &[String]) -> i32 {
         Err(e) => {
             say(&format!("update failed: {e}"));
             if auto {
-                state::push_event(&format!("update failed: {e}"));
+                // short and readable in the HUD; the full reason is in the journal
+                let why = if e.starts_with("download failed") || e.contains("no release") {
+                    "couldn't reach GitHub, will retry tomorrow".to_string()
+                } else {
+                    e.clone()
+                };
+                state::push_event(&format!("update check failed: {why}"));
             }
             1
         }

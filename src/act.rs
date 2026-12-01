@@ -50,6 +50,36 @@ pub fn thaw(g: &Group) -> Outcome {
     }
 }
 
+/// Idle-app squeeze: ask the kernel to push up to `bytes` of this app's least-used
+/// memory out to swap (zram), through cgroup v2 `memory.reclaim`. The app keeps
+/// running; pages come back on their own when it touches them again.
+pub fn squeeze(g: &Group, bytes: u64, dry: bool) -> Outcome {
+    if dry {
+        return Outcome {
+            bytes,
+            text: format!(
+                "[dry-run] would have squeezed {} (~{})",
+                g.name,
+                sys::human(bytes)
+            ),
+        };
+    }
+    let before = sys::group_ram(g);
+    let per = (bytes / g.scopes.len().max(1) as u64).max(sys::MIB);
+    for s in &g.scopes {
+        let f = s.join("memory.reclaim");
+        // anon pages only (Linux 6.10+); older kernels refuse the option, so retry plain
+        if fs::write(&f, format!("{per} swappiness=200")).is_err() {
+            let _ = fs::write(&f, per.to_string());
+        }
+    }
+    let freed = before.saturating_sub(sys::group_ram(g));
+    Outcome {
+        bytes: freed,
+        text: format!("squeezed {}: {} moved into zram", g.name, sys::human(freed)),
+    }
+}
+
 /// Ask the app to quit (SIGTERM to its top-level processes, so browsers save their
 /// session), then force it after `grace` seconds through cgroup.kill.
 /// `urgent` (automatic rescue): a frozen app is stopped without waking it.

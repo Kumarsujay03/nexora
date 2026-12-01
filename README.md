@@ -18,15 +18,18 @@ the apps you are not using**, so their memory can move out of the way, and
 
 - **Nothing is lost.** A frozen app keeps every tab, form and unsaved document.
   It wakes the moment you click its window.
+- **Acts early, gently.** Long before anything has to be frozen, the unused
+  memory of apps you haven't touched for a while moves into compressed swap
+  (zram), while they keep running.
 - **Tiny.** About 0.3 MB of RAM and 0.1 % CPU. A 0.6 MB static binary with no
   dependencies, written in Rust.
 - **Runs as you.** No root, no kernel module. It uses the cgroup v2 freezer
   that systemd already sets up for every app.
-- **Top-bar HUD** for GNOME, **commands** for every desktop, **self-updating**
-  with signed releases.
+- **Top-bar HUD** for GNOME (two themes, Aurora and Dusk), **commands** for
+  every desktop, **self-updating** with signed releases.
 
 <p align="center">
-  <img src="docs/hud.png" alt="Nexora HUD in the GNOME top bar: RAM, swap, zram and stall gauges, top apps with Freeze / Wake / Close buttons, event log" width="440">
+  <img src="docs/hud.png" alt="Nexora HUD in the GNOME top bar: load dial, RAM, swap and lag gauges, zram and squeeze status, top apps with Freeze / Close buttons, activity log" width="440">
 </p>
 
 ## Install
@@ -71,6 +74,18 @@ and each app's cgroup. *Overall memory* is (RAM used + swap used) / (RAM + swap)
 
 When memory is back under 75 %, everything Nexora froze wakes up again.
 
+### Idle-app squeeze
+
+Before any of that, while RAM is above **60 %**, Nexora looks for an app you
+haven't used for **10 minutes** that is also nearly idle on CPU, and asks the
+kernel to move up to **256 MB** of its least-used memory into zram (through the
+cgroup v2 `memory.reclaim` file). The app keeps running and loses nothing;
+its pages come back by themselves when it needs them. One app at a time, each
+at most once every 10 minutes, never the app you are using or a protected
+one. Because it is harmless, it also runs during the dry-run week. The HUD and
+`nexora status` show how much has been squeezed. Turn it off with
+`squeeze = false`, or squeeze an app by hand with `nexora squeeze APP`.
+
 ### Safety rules
 
 - **The app you are using is never frozen or closed.** On GNOME the HUD reports
@@ -97,6 +112,7 @@ When memory is back under 75 %, everything Nexora froze wakes up again.
 nexora status              gauges, mode, recent actions
 nexora top                 apps by memory (RAM + swap)
 nexora freeze APP          pause an app (click its window to wake it)
+nexora squeeze APP [MB]    move an app's unused memory into zram now (default 256)
 nexora thaw [APP|--all]    wake frozen apps
 nexora close APP [--yes]   close an app cleanly
 nexora pause [30m|2h|off]  no automatic actions for a while
@@ -124,6 +140,10 @@ max_freeze = 2
 min_app_mb = 300               # never auto-close apps smaller than this
 auto_close_browsers = false
 auto_update = true
+squeeze = true                 # move idle apps' unused memory into zram early
+squeeze_ram = 60               # % RAM before squeezing starts
+squeeze_idle = 10              # minutes an app must be unused (and idle on CPU)
+squeeze_mb = 256               # at most this much per app, once every 10 minutes
 protect = ["claude", "code", "cursor", "gnome-terminal", "ptyxis", "kgx", "console",
            "gnome-text-editor", "nautilus", "obs", "zoom"]
 browsers = ["msedge", "brave", "chrome", "chromium", "vivaldi", "opera", "firefox"]
@@ -171,7 +191,7 @@ tests/fake-apps.sh      # throwaway apps in their own scopes, to try freeze / cl
 ```
 
 Layout: `src/daemon.rs` (levels and decisions), `src/act.rs` (freeze, wake,
-close), `src/sys.rs` (/proc and cgroups), `src/update.rs` (signed updates),
+squeeze, close), `src/squeeze.rs` (which idle app to squeeze), `src/sys.rs` (/proc and cgroups), `src/update.rs` (signed updates),
 `extension/` (GNOME HUD), `system/` (units and the zram setup).
 Releases: bump `Cargo.toml` and `CHANGELOG.md`, push, then `tools/make-release.sh X.Y.Z`.
 

@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" width="884" height="338" viewBox="0 0 884 338">
-<rect width="884" height="338" rx="8" fill="#030c0f"/>
-<rect x="0.5" y="0.5" width="883" height="337" rx="8" fill="none" stroke="#5ef0ff" stroke-opacity="0.25"/>
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="white-space:pre" width="884" height="319" viewBox="0 0 884 319">
+<rect width="884" height="319" rx="8" fill="#030c0f"/>
+<rect x="0.5" y="0.5" width="883" height="318" rx="8" fill="none" stroke="#5ef0ff" stroke-opacity="0.25"/>
 <path d="M6 20 V6 H20" fill="none" stroke="#5ef0ff" stroke-width="2"/>
 <path d="M878 20 V6 H864" fill="none" stroke="#5ef0ff" stroke-width="2"/>
-<path d="M6 318 V332 H20" fill="none" stroke="#5ef0ff" stroke-width="2"/>
-<path d="M878 318 V332 H864" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M6 299 V313 H20" fill="none" stroke="#5ef0ff" stroke-width="2"/>
+<path d="M878 299 V313 H864" fill="none" stroke="#5ef0ff" stroke-width="2"/>
 <circle cx="22" cy="22" r="5" fill="#ff4d6a" fill-opacity="0.8"/>
 <circle cx="38" cy="22" r="5" fill="#ffb547" fill-opacity="0.8"/>
 <circle cx="54" cy="22" r="5" fill="#5ef0ff" fill-opacity="0.8"/>
@@ -15,7 +15,7 @@
 <text x="106.0" y="50" fill="#2f8f96" textLength="16.8" lengthAdjust="spacingAndGlyphs">//</text>
 <text x="131.2" y="50" fill="#2f8f96" textLength="50.4" lengthAdjust="spacingAndGlyphs">SYSTEM</text>
 <text x="190.0" y="50" fill="#2f8f96" textLength="42.0" lengthAdjust="spacingAndGlyphs">CHECK</text>
-<text x="248.8" y="50" fill="#2f8f96" textLength="50.4" lengthAdjust="spacingAndGlyphs">v1.0.0</text>
+<text x="248.8" y="50" fill="#2f8f96" textLength="50.4" lengthAdjust="spacingAndGlyphs">v1.1.0</text>
 <text x="47.2" y="69" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">desktop:</text>
 <text x="122.8" y="69" fill="#bfeff5" textLength="100.8" lengthAdjust="spacingAndGlyphs">ubuntu:GNOME</text>
 <text x="232.0" y="69" fill="#bfeff5" textLength="84.0" lengthAdjust="spacingAndGlyphs">(wayland),</text>
@@ -36,8 +36,8 @@
 <text x="148.0" y="126" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">their</text>
 <text x="198.4" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">own</text>
 <text x="232.0" y="126" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">scopes</text>
-<text x="290.8" y="126" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">(10</text>
-<text x="324.4" y="126" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">found)</text>
+<text x="290.8" y="126" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">(5</text>
+<text x="316.0" y="126" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">found)</text>
 <text x="30.4" y="145" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
 <text x="47.2" y="145" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">cgroup</text>
 <text x="106.0" y="145" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">freezer</text>
@@ -48,7 +48,7 @@
 <text x="30.4" y="183" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
 <text x="47.2" y="183" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">zram</text>
 <text x="89.2" y="183" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">swap</text>
-<text x="131.2" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">7.4</text>
+<text x="131.2" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">7.7</text>
 <text x="164.8" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">GiB</text>
 <text x="198.4" y="183" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">(+</text>
 <text x="223.6" y="183" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">3.7</text>
@@ -58,43 +58,26 @@
 <text x="30.4" y="202" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
 <text x="47.2" y="202" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">service</text>
 <text x="114.4" y="202" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">running</text>
-<text x="30.4" y="221" fill="#ffb547" textLength="8.4" lengthAdjust="spacingAndGlyphs">!</text>
-<text x="47.2" y="221" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">focus</text>
-<text x="97.6" y="221" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">unknown:</text>
-<text x="173.2" y="221" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">Nexora</text>
-<text x="232.0" y="221" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">warns</text>
-<text x="282.4" y="221" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">but</text>
-<text x="316.0" y="221" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">won&#x27;t</text>
-<text x="366.4" y="221" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">freeze</text>
-<text x="425.2" y="221" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">or</text>
-<text x="450.4" y="221" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">close</text>
-<text x="500.8" y="221" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">anything</text>
-<text x="576.4" y="221" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">on</text>
-<text x="601.6" y="221" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">its</text>
-<text x="635.2" y="221" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">own</text>
-<text x="64.0" y="240" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">(GNOME:</text>
-<text x="131.2" y="240" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">log</text>
-<text x="164.8" y="240" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">out</text>
-<text x="198.4" y="240" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">and</text>
-<text x="232.0" y="240" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">in</text>
-<text x="257.2" y="240" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">once</text>
-<text x="299.2" y="240" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">to</text>
-<text x="324.4" y="240" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">load</text>
-<text x="366.4" y="240" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">the</text>
-<text x="400.0" y="240" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">HUD;</text>
-<text x="442.0" y="240" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">other</text>
-<text x="492.4" y="240" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">Wayland</text>
-<text x="559.6" y="240" fill="#bfeff5" textLength="75.6" lengthAdjust="spacingAndGlyphs">desktops:</text>
-<text x="643.6" y="240" fill="#bfeff5" textLength="84.0" lengthAdjust="spacingAndGlyphs">warn-only)</text>
+<text x="30.4" y="221" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
+<text x="47.2" y="221" fill="#bfeff5" textLength="50.4" lengthAdjust="spacingAndGlyphs">focus:</text>
+<text x="106.0" y="221" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">GNOME</text>
+<text x="156.4" y="221" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">HUD</text>
+<text x="190.0" y="221" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">(the</text>
+<text x="232.0" y="221" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">app</text>
+<text x="265.6" y="221" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">you</text>
+<text x="299.2" y="221" fill="#bfeff5" textLength="25.2" lengthAdjust="spacingAndGlyphs">use</text>
+<text x="332.8" y="221" fill="#bfeff5" textLength="16.8" lengthAdjust="spacingAndGlyphs">is</text>
+<text x="358.0" y="221" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">never</text>
+<text x="408.4" y="221" fill="#bfeff5" textLength="67.2" lengthAdjust="spacingAndGlyphs">touched)</text>
+<text x="30.4" y="240" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
+<text x="47.2" y="240" fill="#bfeff5" textLength="109.2" lengthAdjust="spacingAndGlyphs">notifications</text>
 <text x="30.4" y="259" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
-<text x="47.2" y="259" fill="#bfeff5" textLength="109.2" lengthAdjust="spacingAndGlyphs">notifications</text>
+<text x="47.2" y="259" fill="#bfeff5" textLength="92.4" lengthAdjust="spacingAndGlyphs">auto-update</text>
+<text x="148.0" y="259" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">tools</text>
+<text x="198.4" y="259" fill="#bfeff5" textLength="92.4" lengthAdjust="spacingAndGlyphs">(curl/wget,</text>
+<text x="299.2" y="259" fill="#bfeff5" textLength="84.0" lengthAdjust="spacingAndGlyphs">sha256sum,</text>
+<text x="391.6" y="259" fill="#bfeff5" textLength="92.4" lengthAdjust="spacingAndGlyphs">ssh-keygen)</text>
 <text x="30.4" y="278" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
-<text x="47.2" y="278" fill="#bfeff5" textLength="92.4" lengthAdjust="spacingAndGlyphs">auto-update</text>
-<text x="148.0" y="278" fill="#bfeff5" textLength="42.0" lengthAdjust="spacingAndGlyphs">tools</text>
-<text x="198.4" y="278" fill="#bfeff5" textLength="92.4" lengthAdjust="spacingAndGlyphs">(curl/wget,</text>
-<text x="299.2" y="278" fill="#bfeff5" textLength="84.0" lengthAdjust="spacingAndGlyphs">sha256sum,</text>
-<text x="391.6" y="278" fill="#bfeff5" textLength="92.4" lengthAdjust="spacingAndGlyphs">ssh-keygen)</text>
-<text x="30.4" y="297" fill="#5ef0ff" textLength="8.4" lengthAdjust="spacingAndGlyphs">✓</text>
-<text x="47.2" y="297" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">mode</text>
-<text x="89.2" y="297" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">dry-run</text>
+<text x="47.2" y="278" fill="#bfeff5" textLength="33.6" lengthAdjust="spacingAndGlyphs">mode</text>
+<text x="89.2" y="278" fill="#bfeff5" textLength="58.8" lengthAdjust="spacingAndGlyphs">dry-run</text>
 </g></svg>

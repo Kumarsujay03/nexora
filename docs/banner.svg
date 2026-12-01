@@ -8,17 +8,32 @@
       <stop offset="0.5" stop-color="#5ef0ff" stop-opacity="0.5"/>
       <stop offset="1" stop-color="#5ef0ff" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6C77E"/>
+      <stop offset="1" stop-color="#D9B562"/>
+    </linearGradient>
   </defs>
   <rect width="1280" height="320" fill="#030c0f"/>
   <rect width="1280" height="320" fill="url(#grid)"/>
   <g fill="none" stroke="#5ef0ff" stroke-width="3">
     <path d="M24 64V24H64"/><path d="M1256 64V24H1216"/><path d="M24 256V296H64"/><path d="M1256 256V296H1216"/>
   </g>
-  <g transform="translate(120 70)">
-    <path d="M90 0 L168 45 V135 L90 180 L12 135 V45 Z" fill="none" stroke="#5ef0ff" stroke-width="5"/>
-    <rect x="52" y="54" width="76" height="12" fill="#5ef0ff" opacity="0.35"/>
-    <rect x="52" y="84" width="76" height="12" fill="#5ef0ff" opacity="0.65"/>
-    <rect x="52" y="114" width="76" height="12" fill="#5ef0ff"/>
+  <!-- the app icon (assets/nexora.svg) -->
+  <g transform="translate(120 70) scale(1.40625)">
+    <rect width="128" height="128" rx="30" fill="#151C20"/>
+    <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="29.25" fill="none" stroke="#243036" stroke-width="1.5"/>
+    <g transform="translate(16 16) scale(6)">
+      <path d="M8 2.5 12.7 5.24v5.52L8 13.5 3.3 10.76V5.24z" fill="#1B2429"/>
+      <path d="M8 8 12.7 10.76 8 13.5 3.3 10.76z" fill="#5FB3A8" opacity=".18"/>
+      <path d="M8 2.5 3.3 5.24v5.52L8 8z" fill="#9CC49A" opacity=".14"/>
+      <path d="M8 2.5 12.7 5.24 8 8z" fill="url(#lit)"/>
+      <path fill="#5FB3A8" fill-rule="evenodd" d="M8 .9 14.1 4.45v7.1L8 15.1 1.9 11.55v-7.1zm0 1.6L3.3 5.24v5.52L8 13.5l4.7-2.74V5.24z"/>
+      <g fill="#5FB3A8" opacity=".6">
+        <path d="M7.55 2.5h.9V8.1h-.9z"/>
+        <path d="M7.77 8.39 12.47 11.14 12.93 10.36 8.23 7.61z"/>
+        <path d="M8.23 8.39 3.53 11.14 3.07 10.36 7.77 7.61z"/>
+      </g>
+    </g>
   </g>
   <text x="360" y="150" fill="#e6fdff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="84" font-weight="bold">NEXORA</text>
   <text x="364" y="196" fill="#5ef0ff" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="24">keeps Linux responsive when memory runs out</text>

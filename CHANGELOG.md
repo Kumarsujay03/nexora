@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+- **Idle-app squeeze** (new, on by default): while RAM is above 60 %, the cold memory of an app you haven't used for 10 minutes and that is nearly idle on CPU (under 3 % of a core) is moved into zram, up to 256 MB at a time. The app keeps running and nothing is lost; its pages come back when it needs them. One app at a time, each app at most once every 10 minutes, never the app you are using or a protected one, and only while at least 1 GB of swap is free. It is harmless, so it also runs during the dry-run week. Uses the cgroup v2 `memory.reclaim` file.
+- New settings `squeeze`, `squeeze_ram`, `squeeze_idle` and `squeeze_mb`. Existing configs get them added automatically, with comments.
+- New command: `nexora squeeze APP [MB]` moves an app's unused memory into zram now (default 256 MB).
+- New HUD design: a top-bar pill with RAM and swap boxes, a load dial, gauges for RAM, swap and lag, top apps with their share of memory, and an activity log with coloured dots. Two themes, **Aurora** (default) and **Dusk**, switched with the Theme button. The drop-down has a frosted-glass background (left to Blur my Shell if it already blurs menus). Nothing animates at rest; the icon only pulses at warn level or above.
+- The HUD shows how much memory squeeze has moved into zram.
+- New app icon.
+- `nexora status`: the STALL line is now **LAG**, in plain words: the share of the last 10 s that apps spent waiting for memory. A new SQZ line shows the squeeze settings.
+- Terminal apps (Ptyxis, GNOME Terminal, Konsole, kitty, Alacritty, WezTerm, foot, Ghostty and others) are recognised as terminals, so they are never frozen or closed, and are named after their biggest job, e.g. "Terminal · clamscan".
+- Apps are named after the process that started them, not the biggest one, so a job an app launches no longer renames it.
+- A failed daily update check shows a short message in the HUD ("couldn't reach GitHub, will retry tomorrow"); the full reason stays in the journal.
+- Phase 0: `vm.watermark_scale_factor` lowered from 125 to 30. The old value kept about 450 MB free that every monitor showed as used. Run `sudo ~/.local/share/nexora/system/phase0.sh` again to apply it.
+
 ## 1.0.0
 
 First public release.

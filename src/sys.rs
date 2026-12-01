@@ -346,13 +346,6 @@ pub fn cg_pids(dir: &Path) -> Vec<i32> {
         .collect()
 }
 
-fn rss_pages(pid: i32) -> u64 {
-    fs::read_to_string(format!("/proc/{pid}/statm"))
-        .ok()
-        .and_then(|s| s.split_whitespace().nth(1).and_then(|x| x.parse().ok()))
-        .unwrap_or(0)
-}
-
 fn exe_name(pid: i32) -> Option<String> {
     if let Ok(p) = fs::read_link(format!("/proc/{pid}/exe")) {
         if let Some(n) = p.file_name() {
@@ -393,6 +386,29 @@ pub fn scope_label(name: &str) -> String {
     let s = s.trim_end_matches('-');
     s.rsplit('.').next().unwrap_or(s).to_lowercase()
 }
+
+/// Terminal apps: their scope holds the shells and whatever you run in them.
+const TERMINALS: &[&str] = &[
+    "ptyxis",
+    "ptyxis-agent",
+    "kgx",
+    "console",
+    "gnome-terminal",
+    "gnome-terminal-server",
+    "terminal",
+    "konsole",
+    "kitty",
+    "alacritty",
+    "wezterm",
+    "wezterm-gui",
+    "foot",
+    "tilix",
+    "terminator",
+    "xterm",
+    "xfce4-terminal",
+    "blackbox",
+    "ghostty",
+];
 
 const GENERIC_EXE: &[&str] = &[
     "bash", "sh", "dash", "fish", "zsh", "electron", "python", "node", "java", "env", "ruby",
@@ -438,8 +454,12 @@ impl Scanner {
                 return Some(k.clone());
             }
         }
-        // The biggest process names the app (Claude's first process is a bash launcher).
-        let pid = cg_pids(dir).into_iter().max_by_key(|&p| rss_pages(p))?;
+        // The oldest process names the app: it is the one that started it. (The biggest
+        // can be a job the app launched, e.g. a virus scan run from Claude.) Launchers
+        // and interpreters fall back to the scope name below.
+        let pid = cg_pids(dir)
+            .into_iter()
+            .min_by_key(|&p| stat(p).map(|(_, _, start)| start).unwrap_or(u64::MAX))?;
         let mut key = exe_name(pid)?;
         // Interpreters and launchers say nothing about the app: use the scope name.
         let base = key.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.');
@@ -462,7 +482,10 @@ impl Scanner {
         for e in dir.flatten() {
             let name = e.file_name().to_string_lossy().into_owned();
             let kind = if name.ends_with(".scope") {
-                if name.starts_with("vte-spawn") || name.contains("-spawn-") {
+                if name.starts_with("vte-spawn")
+                    || name.contains("-spawn-")
+                    || TERMINALS.contains(&scope_label(&name).as_str())
+                {
                     Kind::Term
                 } else {
                     Kind::App
@@ -494,6 +517,13 @@ impl Scanner {
                     None => continue,
                 },
             };
+            // A terminal is named after its biggest job: "Terminal · clamscan".
+            let job = if kind == Kind::Term {
+                self.app_key(&name, &path)
+                    .filter(|j| !TERMINALS.contains(&j.as_str()))
+            } else {
+                None
+            };
             seen.push(name);
             // Same app under two process names (Claude: claude-desktop + launcher scope)
             let fname = friendly(&key);
@@ -505,7 +535,10 @@ impl Scanner {
                 g.scopes.push(path);
             } else {
                 groups.push(Group {
-                    name: fname,
+                    name: match &job {
+                        Some(j) => format!("Terminal · {j}"),
+                        None => fname,
+                    },
                     key,
                     kind,
                     scopes: vec![path],
@@ -600,6 +633,24 @@ pub fn x11_focus_scope() -> Option<String> {
         .parse()
         .ok()?;
     scope_of(pid)
+}
+
+/// anon + shmem of all the app's cgroups (what a squeeze can move to zram).
+pub fn group_ram(g: &Group) -> u64 {
+    g.scopes.iter().map(|s| cg_mem(s).0).sum()
+}
+
+/// Total CPU time of the app's cgroups, in microseconds.
+pub fn group_cpu_usec(g: &Group) -> u64 {
+    g.scopes
+        .iter()
+        .filter_map(|s| fs::read_to_string(s.join("cpu.stat")).ok())
+        .filter_map(|st| {
+            st.lines()
+                .find_map(|l| l.strip_prefix("usage_usec "))
+                .and_then(|v| v.trim().parse::<u64>().ok())
+        })
+        .sum()
 }
 
 pub fn group_pids(g: &Group) -> Vec<i32> {

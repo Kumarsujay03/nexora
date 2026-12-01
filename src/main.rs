@@ -6,6 +6,7 @@ mod cli;
 mod config;
 mod daemon;
 mod notify;
+mod squeeze;
 mod state;
 mod sys;
 mod update;

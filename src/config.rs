@@ -18,6 +18,10 @@ pub struct Config {
     pub min_app_mb: u64,
     pub notify: bool,
     pub auto_update: bool,
+    pub squeeze: bool,
+    pub squeeze_ram: f64,
+    pub squeeze_idle: i64,
+    pub squeeze_mb: u64,
     pub protect: Vec<String>,
     pub browsers: Vec<String>,
 }
@@ -32,6 +36,17 @@ const ALWAYS_PROTECTED: &[&str] = &[
     "pipewire",
     "wireplumber",
 ];
+
+const SQUEEZE_BLOCK: &str = r#"
+# Idle-app squeeze: while RAM is above squeeze_ram %, push the unused memory of
+# apps you haven't touched for squeeze_idle minutes into zram (they keep running;
+# pages come back when the app needs them). Never the app you are using or a
+# protected one. Harmless, so it also runs during the dry-run week.
+squeeze = true
+squeeze_ram = 60     # % RAM before squeezing starts
+squeeze_idle = 10    # minutes an app must be unused (and nearly idle on CPU)
+squeeze_mb = 256     # at most this much per app, once every 10 minutes
+"#;
 
 const TEMPLATE: &str = r#"# Nexora config. Saved changes apply within a few seconds (no restart).
 # Percentages are "overall" memory: (RAM used + swap used) / (RAM + swap).
@@ -61,6 +76,15 @@ notify = true
 # checksum and the release signature). false = only `nexora update` updates.
 auto_update = true
 
+# Idle-app squeeze: while RAM is above squeeze_ram %, push the unused memory of
+# apps you haven't touched for squeeze_idle minutes into zram (they keep running;
+# pages come back when the app needs them). Never the app you are using or a
+# protected one. Harmless, so it also runs during the dry-run week.
+squeeze = true
+squeeze_ram = 60     # % RAM before squeezing starts
+squeeze_idle = 10    # minutes an app must be unused (and nearly idle on CPU)
+squeeze_mb = 256     # at most this much per app, once every 10 minutes
+
 # Never closed automatically or from the HUD. Matched against app and scope names.
 protect = ["claude", "code", "cursor", "gnome-terminal", "ptyxis", "kgx", "console",
            "gnome-text-editor", "nautilus", "obs", "zoom"]
@@ -88,6 +112,10 @@ impl Default for Config {
             min_app_mb: 300,
             notify: true,
             auto_update: true,
+            squeeze: true,
+            squeeze_ram: 60.0,
+            squeeze_idle: 10,
+            squeeze_mb: 256,
             protect: [
                 "claude",
                 "code",
@@ -142,6 +170,16 @@ impl Config {
         }
         let until = sys::date(sys::now() + 7 * 86400);
         let _ = fs::write(&p, TEMPLATE.replace("{UNTIL}", &until));
+    }
+
+    /// Configs from 1.0.x lack the squeeze settings: append them (with comments).
+    pub fn upgrade() {
+        let p = sys::config_path();
+        if let Ok(text) = fs::read_to_string(&p) {
+            if !text.contains("squeeze") {
+                let _ = fs::write(&p, format!("{}\n{}", text.trim_end(), SQUEEZE_BLOCK));
+            }
+        }
     }
 
     pub fn load() -> (Config, Vec<String>) {
@@ -232,6 +270,19 @@ impl Config {
                 },
                 "notify" => c.notify = v != "false",
                 "auto_update" => c.auto_update = v != "false",
+                "squeeze" => c.squeeze = v != "false",
+                "squeeze_ram" => match num() {
+                    Some(x) => c.squeeze_ram = x.clamp(20.0, 99.0),
+                    None => bad = true,
+                },
+                "squeeze_idle" => match num() {
+                    Some(x) => c.squeeze_idle = (x as i64).max(1),
+                    None => bad = true,
+                },
+                "squeeze_mb" => match num() {
+                    Some(x) => c.squeeze_mb = (x as u64).clamp(16, 4096),
+                    None => bad = true,
+                },
                 "protect" => c.protect = list(),
                 "browsers" => c.browsers = list(),
                 _ => warns.push(format!("unknown setting: {k}")),

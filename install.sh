@@ -67,6 +67,7 @@ if command -v gnome-shell >/dev/null; then
   ext="$share/gnome-shell/extensions/$uuid"
   mkdir -p "$ext"
   install -m644 extension/$uuid/metadata.json extension/$uuid/extension.js extension/$uuid/stylesheet.css "$ext/"
+  install -Dm644 extension/$uuid/icons/nexora-symbolic.svg "$ext/icons/nexora-symbolic.svg"
   ext_installed=1
 fi
 

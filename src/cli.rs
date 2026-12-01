@@ -14,6 +14,7 @@ usage: nexora <command>
   status              memory gauges, mode and recent actions
   top                 apps by memory (RAM + swap)
   freeze APP          pause an app (nothing is lost; click its window to wake it)
+  squeeze APP [MB]    move an app's unused memory into zram now (it keeps running)
   thaw [APP|--all]    wake frozen apps
   close APP [--yes]   close an app cleanly (asks first unless --yes)
   pause [30m|2h|off]  no automatic actions for a while (default 30m)
@@ -157,12 +158,26 @@ fn status(p: &Paint) -> i32 {
             cfg.warn, cfg.act, cfg.rescue
         ))
     );
+    // "Lag" = memory pressure (PSI): share of the last 10 s that apps spent
+    // waiting for memory instead of running. 0 % is smooth; 50 % feels frozen.
     println!(
-        "   {}  some {:.1}%  full {:.1}%",
-        p.dim("STALL"),
+        "   {}  {:.1}% of the last 10 s waiting for memory{}",
+        p.dim("LAG  "),
         ps.some,
-        ps.full
+        if ps.full >= 1.0 {
+            format!(" ({:.1}% fully stuck)", ps.full)
+        } else {
+            String::new()
+        }
     );
+    if cfg.squeeze {
+        println!(
+            "   {}  on: idle apps (unused {} min) move cold memory to zram when RAM ≥ {}%",
+            p.dim("SQZ  "),
+            cfg.squeeze_idle,
+            cfg.squeeze_ram
+        );
+    }
     let lv = match lvl {
         Level::Ok => p.cyan("NOMINAL"),
         Level::Warn => p.amber("WARN"),
@@ -282,6 +297,32 @@ fn freeze(args: &[String]) -> i32 {
         "{} (click its window or run `nexora thaw {}` to wake it)",
         o.text, g.key
     );
+    state::push_event(&format!("you: {}", o.text));
+    0
+}
+
+fn squeeze_cmd(args: &[String]) -> i32 {
+    let Some(q) = args.first() else {
+        eprintln!("usage: nexora squeeze APP [MB]");
+        return 2;
+    };
+    let mb: u64 = args
+        .get(1)
+        .and_then(|x| x.parse().ok())
+        .unwrap_or(256)
+        .clamp(16, 4096);
+    let (cfg, _) = Config::load();
+    let groups = Scanner::new().scan(&cfg);
+    let Some(g) = find(&groups, q) else {
+        eprintln!("no running app matches '{q}' (see `nexora top`)");
+        return 1;
+    };
+    if g.kind != sys::Kind::App {
+        eprintln!("{} is not an app", g.name);
+        return 1;
+    }
+    let o = act::squeeze(g, mb * sys::MIB, false);
+    println!("{}", o.text);
     state::push_event(&format!("you: {}", o.text));
     0
 }
@@ -563,6 +604,7 @@ pub fn run(args: Vec<String>) -> i32 {
         "status" | "st" => status(&p),
         "top" => top(&p),
         "freeze" => freeze(rest),
+        "squeeze" => squeeze_cmd(rest),
         "thaw" => thaw(rest),
         "close" => close(rest),
         "pause" => pause(rest),

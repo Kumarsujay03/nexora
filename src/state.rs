@@ -92,6 +92,7 @@ pub struct Snapshot<'a> {
     pub mode: &'a str,
     pub paused_until: i64,
     pub sees_focus: bool,
+    pub squeezed: u64,
     pub cfg: &'a Config,
     pub groups: &'a [Group],
 }
@@ -117,8 +118,8 @@ pub fn write(s: &Snapshot) {
     }
     let _ = write!(
         o,
-        "\"psi\":{{\"some\":{:.2},\"full\":{:.2}}},\"thresholds\":{{\"warn\":{},\"act\":{},\"rescue\":{}}},\"apps\":[",
-        s.psi.some, s.psi.full, s.cfg.warn, s.cfg.act, s.cfg.rescue
+        "\"squeezed\":{},\"squeeze\":{},\"psi\":{{\"some\":{:.2},\"full\":{:.2}}},\"thresholds\":{{\"warn\":{},\"act\":{},\"rescue\":{}}},\"apps\":[",
+        s.squeezed, s.cfg.squeeze, s.psi.some, s.psi.full, s.cfg.warn, s.cfg.act, s.cfg.rescue
     );
     for (i, g) in s.groups.iter().take(8).enumerate() {
         if i > 0 {

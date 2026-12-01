@@ -12,6 +12,7 @@
 use crate::act;
 use crate::config::Config;
 use crate::notify;
+use crate::squeeze::Squeezer;
 use crate::state::{self, Snapshot};
 use crate::sys::{self, Group, Mem, Psi, Scanner};
 use std::collections::HashMap;
@@ -120,6 +121,7 @@ struct Episode {
 pub fn run() -> i32 {
     let locked = sys::lock_memory();
     Config::ensure();
+    Config::upgrade();
     let (mut cfg, warns) = Config::load();
     let mut cfg_time = mtime();
     for w in &warns {
@@ -134,6 +136,7 @@ pub fn run() -> i32 {
     let mut ep = Episode::default();
     let mut woken: HashMap<String, i64> = HashMap::new();
     let mut last_action: i64 = 0;
+    let mut sq = Squeezer::new(sys::now());
 
     loop {
         let t = mtime();
@@ -270,6 +273,31 @@ pub fn run() -> i32 {
             }
         }
 
+        // Idle-app squeeze: move cold memory of unused apps into zram early, one app
+        // at a time. Harmless (nothing stops), so it also runs in the dry-run week;
+        // never in notify-only mode, while paused, or without knowing the app in use.
+        if cfg.squeeze {
+            sq.observe(&groups, now);
+            if !paused
+                && mode != "notify"
+                && sees_focus
+                && lvl <= Level::Warn
+                && m.ram_pct() >= cfg.squeeze_ram
+                && m.swap_free > sys::GIB as u64
+                && now - sq.last_any >= 30
+            {
+                if let Some(g) = sq.pick(&groups, &cfg, now) {
+                    let amount = (cfg.squeeze_mb * sys::MIB).min(g.ram / 3);
+                    let o = act::squeeze(g, amount, false);
+                    sq.mark(&g.key, now);
+                    sq.total += o.bytes;
+                    if o.bytes >= 16 * sys::MIB {
+                        state::push_event(&o.text);
+                    }
+                }
+            }
+        }
+
         // Calm again: wake what we froze, reset the episode.
         if all < cfg.warn - 10.0 && lvl == Level::Ok && !ep.frozen.is_empty() {
             let mut names = Vec::new();
@@ -308,6 +336,7 @@ pub fn run() -> i32 {
             mode,
             paused_until: if paused { paused_until } else { 0 },
             sees_focus,
+            squeezed: sq.total,
             cfg: &cfg,
             groups: &groups,
         });
