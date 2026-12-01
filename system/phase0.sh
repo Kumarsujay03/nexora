@@ -19,7 +19,8 @@ has_generator() {
 
 kernel_has_zram() {
   [[ -d /sys/module/zram || -e /sys/class/zram-control ]] && return 0
-  local m=/lib/modules/$(uname -r)
+  local m
+  m=/lib/modules/$(uname -r)
   ls "$m"/kernel/drivers/block/zram/zram.ko* >/dev/null 2>&1 && return 0
   grep -q '/zram.ko' "$m/modules.builtin" 2>/dev/null && return 0
   command -v modinfo >/dev/null && modinfo zram >/dev/null 2>&1
