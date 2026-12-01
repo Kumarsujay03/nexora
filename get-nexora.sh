@@ -5,6 +5,9 @@
 #
 #   curl -fsSL https://github.com/Kumarsujay03/nexora/releases/latest/download/get-nexora.sh | sh
 #
+# It asks whether to add zram (compressed swap in RAM). Answer ahead of time with
+#   ... | sh -s -- --zram     or     ... | sh -s -- --no-zram
+#
 # Read it first if you like (it's short):
 #   curl -fsSLO https://github.com/Kumarsujay03/nexora/releases/latest/download/get-nexora.sh
 #   less get-nexora.sh && sh get-nexora.sh
@@ -60,4 +63,4 @@ else
     say "== checksum OK (install openssh-client to also check the signature; updates require it)"
 fi
 tar -xzf "$tmp/$name" -C "$tmp"
-bash "$tmp/nexora-$version/install.sh"
+bash "$tmp/nexora-$version/install.sh" "$@"   # e.g. sh -s -- --zram

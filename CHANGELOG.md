@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- **The installer offers zram.** On a first install it checks whether this system can use zram (compressed swap in RAM): systemd, kernel support, a supported package manager (apt, dnf, pacman, zypper), 100 MB free disk space and at least 1 GB of RAM, and not inside a container. If it can, it explains what zram does, shows the size for this machine (half the RAM, at most 8 GB) and asks once: `Set it up now? [Y/n]`. It needs your password once.
+- Answer ahead of time with `--zram` or `--no-zram`, also through the one-line installer: `curl … | sh -s -- --zram`.
+- If zram is already active (Fedora has it by default), Nexora keeps it and only applies its kernel memory tuning.
+- Updates never ask. Without a terminal (scripts, CI) the installer never waits; it prints how to add zram later.
+- `phase0.sh --check` reports, without root, whether zram can be set up and why not.
+
 ## 1.1.0
 
 - **Idle-app squeeze** (new, on by default): while RAM is above 60 %, the cold memory of an app you haven't used for 10 minutes and that is nearly idle on CPU (under 3 % of a core) is moved into zram, up to 256 MB at a time. The app keeps running and nothing is lost; its pages come back when it needs them. One app at a time, each app at most once every 10 minutes, never the app you are using or a protected one, and only while at least 1 GB of swap is free. It is harmless, so it also runs during the dry-run week. Uses the cgroup v2 `memory.reclaim` file.

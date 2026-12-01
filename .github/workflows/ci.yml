@@ -65,6 +65,8 @@ jobs:
         run: tests/check-install.sh dist
       - name: A tampered update is refused
         run: tests/check-update-refused.sh dist
+      - name: Installer offers zram only when asked and possible
+        run: tests/check-zram-offer.sh target/${{ matrix.arch }}-unknown-linux-musl/release/nexora
       - uses: actions/upload-artifact@v5
         with:
           name: nexora-${{ matrix.arch }}

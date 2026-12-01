@@ -42,12 +42,21 @@ The script downloads the release for your CPU (x86_64 or aarch64), checks its
 SHA-256 and release signature, and installs Nexora into your home folder.
 Prefer to read it first? `curl -fsSLO …/get-nexora.sh && less get-nexora.sh && sh get-nexora.sh`.
 
-Then, once, **recommended:** compressed swap in RAM (zram). Idle app memory
-compresses about 3:1, so frozen apps move into fast RAM instead of the disk.
+The installer then checks whether your system can use **zram** (compressed swap in
+RAM: systemd, kernel support, a supported package manager and a little disk space)
+and, if it can, asks once:
 
-```bash
-sudo ~/.local/share/nexora/system/phase0.sh
 ```
+:: Recommended: compressed swap in RAM (zram) — 7.4 GiB of compressed swap in RAM.
+   When memory fills up, idle app memory is compressed about 3:1 inside RAM
+   instead of going to the slow disk, so the laptop stays responsive.
+   Set it up now? [Y/n]
+```
+
+It needs your password once. Answer ahead of time with `… | sh -s -- --zram` or
+`--no-zram`. If zram is already active (Fedora has it by default), it keeps yours and
+only tunes the kernel. Add it later with `sudo ~/.local/share/nexora/system/phase0.sh`,
+remove it with `phase0-undo.sh` next to it.
 
 On GNOME, **log out and back in once** so the top-bar HUD loads. Then check
 your system:

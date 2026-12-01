@@ -6,20 +6,26 @@
 #   ./install.sh               install or upgrade
 #   ./install.sh --update      the same, quietly (used by `nexora update`)
 #   ./install.sh --no-service  files only, no systemd units started (CI, containers)
+#   ./install.sh --zram        also set up compressed swap in RAM (zram) without asking
+#   ./install.sh --no-zram     don't offer zram
 #
-# zram (recommended, needs sudo once) is separate:
-#   sudo ~/.local/share/nexora/system/phase0.sh
+# On a first install it checks whether zram (compressed swap in RAM) can be set up
+# here and asks. It needs your password once; undo any time with
+#   sudo ~/.local/share/nexora/system/phase0-undo.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 
 uuid=nexora@kumarsujay03.github.io
 quiet=0
 service=1
+zram=${NEXORA_ZRAM:-ask}   # ask | yes | no
 for a in "$@"; do
   case $a in
     --update) quiet=1 ;;
     --no-service) service=0 ;;
-    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    --zram) zram=yes ;;
+    --no-zram) zram=no ;;
+    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "nexora: unknown option $a" >&2; exit 2 ;;
   esac
 done
@@ -101,8 +107,37 @@ case ":$PATH:" in
   *) [[ $quiet == 1 ]] || warn "$bin is not in your PATH: add it, or run $bin/nexora" ;;
 esac
 
+# zram: compressed swap in RAM. Offered on first installs (never on updates),
+# only after checking that this system can do it.
+offer_zram() {
+  local phase0="$share/nexora/system/phase0.sh" status answer
+  local hint=":: you can add it later (compressed swap in RAM): sudo $phase0"
+  status=$(bash "$phase0" --check 2>/dev/null || echo "unsupported: check failed")
+  case $status in
+    already:*) say "zram: ${status#already: }"; return ;;
+    unsupported:*) say "zram: not possible here (${status#unsupported: })"; return ;;
+  esac
+  [[ $zram == no ]] && { echo "$hint"; return; }
+  if [[ $zram == ask ]]; then
+    # a fake/test home, or no terminal to ask on (CI, piped without a tty): just hint
+    if [[ $HOME != "$real_home" ]] || ! { exec 3</dev/tty; } 2>/dev/null; then
+      echo "$hint"; return
+    fi
+    echo
+    echo ":: Recommended: compressed swap in RAM (zram) — ${status#ok: }."
+    echo "   When memory fills up, idle app memory is compressed about 3:1 inside RAM"
+    echo "   instead of going to the slow disk, so the laptop stays responsive."
+    echo "   Needs your password once. Undo any time: sudo $share/nexora/system/phase0-undo.sh"
+    printf "   Set it up now? [Y/n] "
+    read -r -u 3 answer || answer=n
+    exec 3<&-
+    [[ $answer =~ ^[Nn] ]] && { echo "$hint"; return; }
+  fi
+  # NEXORA_SUDO is for tests only (e.g. NEXORA_SUDO=env runs the step without sudo)
+  ${NEXORA_SUDO:-sudo} bash "$phase0" || warn "zram setup didn't finish; try again later: sudo $phase0"
+}
+
 if [[ $quiet == 0 ]]; then
+  [[ $zram == no && -z ${NEXORA_ZRAM:-} ]] || offer_zram
   echo ":: done. Check your system with: nexora doctor"
-  grep -q zram /proc/swaps 2>/dev/null ||
-    echo ":: recommended once (compressed swap in RAM): sudo $share/nexora/system/phase0.sh"
 fi
