@@ -21,6 +21,9 @@ the apps you are not using**, so their memory can move out of the way, and
 - **Acts early, gently.** Long before anything has to be frozen, the unused
   memory of apps you haven't touched for a while moves into compressed swap
   (zram), while they keep running.
+- **Watches the CPU too.** Yellow and red alerts when the processor stays
+  maxed out, and apps that keep the CPU busy while you aren't using them are
+  highlighted for you to close. It never limits or closes an app because of CPU.
 - **Tiny.** About 0.3 MB of RAM and 0.1 % CPU. A 0.6 MB static binary with no
   dependencies, written in Rust.
 - **Runs as you.** No root, no kernel module. It uses the cgroup v2 freezer
@@ -29,7 +32,7 @@ the apps you are not using**, so their memory can move out of the way, and
   every desktop, **self-updating** with signed releases.
 
 <p align="center">
-  <img src="docs/hud.png" alt="Nexora HUD in the GNOME top bar: load dial, RAM, swap and lag gauges, zram and squeeze status, top apps with Freeze / Close buttons, activity log" width="440">
+  <img src="docs/hud.png" alt="Nexora HUD in the GNOME top bar: RAM, swap and CPU in the pill; load dial, RAM, swap, lag and CPU gauges with temperature; an app busy while unused highlighted; top apps with CPU %, Freeze and Close; activity log" width="440">
 </p>
 
 ## Install
@@ -91,7 +94,12 @@ a red one at 95 %, naming the busiest apps. An app that keeps using at least hal
 core for 5 minutes while you are not using it is highlighted in the HUD and you get one
 notification offering to close or freeze it; protected apps and terminals (where AI
 agents run on purpose) are never flagged. The HUD shows CPU use and temperature, and
-the top bar shows CPU next to RAM and swap.
+the top bar shows CPU next to RAM and swap. App CPU is shown as a share of the whole
+processor, the same scale as the total.
+
+Optional: `cpu_boost = true` gives the app you are using 4 times the CPU share of each
+background app while the CPU is fully busy. It changes nothing when the CPU has room,
+never caps or pauses anything, and resets at logout.
 
 ### Idle-app squeeze
 
@@ -163,6 +171,13 @@ squeeze = true                 # move idle apps' unused memory into zram early
 squeeze_ram = 60               # % RAM before squeezing starts
 squeeze_idle = 10              # minutes an app must be unused (and idle on CPU)
 squeeze_mb = 256               # at most this much per app, once every 10 minutes
+cpu_warn = 90                  # yellow alert: whole CPU at or above this %...
+cpu_crit = 95                  # ...red alert at this %...
+cpu_alert_secs = 30            # ...held this long (short spikes never alert)
+cpu_unattended_pct = 50        # % of one core an unused app must keep using...
+cpu_unattended_mins = 5        # ...for this long to be highlighted
+cpu_boost = false              # true: the app you use gets 4x the CPU share when busy
+hud_cpu = true                 # show CPU in the top-bar pill
 protect = ["claude", "code", "cursor", "gnome-terminal", "ptyxis", "kgx", "console",
            "gnome-text-editor", "nautilus", "obs", "zoom"]
 browsers = ["msedge", "brave", "chrome", "chromium", "vivaldi", "opera", "firefox"]
@@ -210,7 +225,7 @@ tests/fake-apps.sh      # throwaway apps in their own scopes, to try freeze / cl
 ```
 
 Layout: `src/daemon.rs` (levels and decisions), `src/act.rs` (freeze, wake,
-squeeze, close), `src/squeeze.rs` (which idle app to squeeze), `src/sys.rs` (/proc and cgroups), `src/update.rs` (signed updates),
+squeeze, close), `src/squeeze.rs` (which idle app to squeeze), `src/cpu.rs` (CPU use, alerts, focus boost), `src/sys.rs` (/proc and cgroups), `src/update.rs` (signed updates),
 `extension/` (GNOME HUD), `system/` (units and the zram setup).
 Releases: bump `Cargo.toml` and `CHANGELOG.md`, push, then `tools/make-release.sh X.Y.Z`.
 
