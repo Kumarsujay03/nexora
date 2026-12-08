@@ -22,8 +22,8 @@
 #panel .panel-button.nx-button:active .nx-pill,
 #panel .panel-button.nx-button:checked .nx-pill { background-color: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.16); }
 .nx-pill {
-  spacing: 6px;
-  padding: 3px 10px 3px 9px;
+  spacing: 4px;
+  padding: 3px 8px 3px 7px;
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -33,15 +33,15 @@
 .nx-pill-icon.nx-warn { color: #D9B562; }
 .nx-pill-icon.nx-crit { color: #D9767F; }
 .nx-pill-icon.nx-off { color: #5A666D; }
-.nx-pill .nx-cells { spacing: 2px; }
-.nx-pill-cell { width: 4px; height: 11px; border-radius: 2px; transition-duration: 180ms; }
+.nx-pill .nx-cells { spacing: 1px; }
+.nx-pill-cell { width: 5px; height: 3px; border-radius: 1px; transition-duration: 180ms; }
 .nx-pill-key { font-family: "Inter", "Cantarell", sans-serif; font-size: 9.5px; font-weight: 600; color: #8C9BA3; }
-.nx-pill-key2 { margin-left: 4px; }
+.nx-pill-key2 { margin-left: 3px; }
 .nx-pill.nx-dusk .nx-pill-key { color: #9297A6; }
 .nx-pill-pct {
   font-family: "Inter", "Cantarell", sans-serif;
   font-feature-settings: "tnum";
-  font-size: 11.5px; font-weight: 600; color: #E3EBEE; min-width: 28px;
+  font-size: 11.5px; font-weight: 600; color: #E3EBEE; min-width: 26px;
 }
 
 /* ---- drop-down shell ---- */

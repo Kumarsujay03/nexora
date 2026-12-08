@@ -21,7 +21,7 @@ import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 
 const CELLS = 20;          // boxes per gauge
 const APP_CELLS = 12;      // boxes per app row
-const PANEL_CELLS = 6;     // boxes per gauge in the top-bar pill
+const PANEL_CELLS = 4;     // stacked boxes per gauge in the top-bar pill (a slim vertical meter)
 const APP_ROWS = 6;
 const EVENT_ROWS = 4;
 const GIB = 1024 ** 3;
@@ -114,8 +114,8 @@ function hexRgb(h) {
 // (set once) and only toggles between on and off, so an update costs at most a
 // few style changes; the CSS transition makes the change a soft 180 ms fade.
 class Cells {
-    constructor(n, colorFor, style = 'nx-cell', offFor = null) {
-        this.actor = new St.BoxLayout({style_class: 'nx-cells', y_align: Clutter.ActorAlign.CENTER});
+    constructor(n, colorFor, style = 'nx-cell', offFor = null, vertical = false) {
+        this.actor = new St.BoxLayout({style_class: vertical ? 'nx-cells nx-vcells' : 'nx-cells', y_align: Clutter.ActorAlign.CENTER, ...(vertical ? VERTICAL : {})});
         this._cells = [];
         this._on = [];
         this._colorFor = colorFor;
@@ -123,7 +123,11 @@ class Cells {
         this._last = null;
         for (let i = 0; i < n; i++) {
             const c = new St.Widget({style_class: style, style: `background-color: ${C.track};`});
-            this.actor.add_child(c);
+            // vertical meters fill from the bottom up
+            if (vertical)
+                this.actor.insert_child_at_index(c, 0);
+            else
+                this.actor.add_child(c);
             this._cells.push(c);
             this._on.push(null);
         }
@@ -206,29 +210,33 @@ class NexoraIndicator extends PanelMenu.Button {
         this._armed = new Map();
         this._breathing = false;
 
-        // ---- panel pill: ● RAM ▮▮▮▯▯▯ 52%  SWAP ▮▯▯▯▯▯ 18%
+        // ---- panel pill: ● RAM ▮ 52%  SWP ▮ 18%  CPU ▮ 8% (each ▮ is a 5-step vertical meter)
         const pill = new St.BoxLayout({style_class: 'nx-pill', y_align: Clutter.ActorAlign.CENTER});
         // the Nexora mark; its colour shows the level (accent / amber / red)
         this._icon = Gio.icon_new_for_string(`${ext.path}/icons/nexora-symbolic.svg`);
         this._dot = new St.Icon({gicon: this._icon, style_class: 'nx-pill-icon', y_align: Clutter.ActorAlign.CENTER});
-        this._pCells = new Cells(PANEL_CELLS, auroraAt, 'nx-pill-cell');
+        this._pCells = new Cells(PANEL_CELLS, auroraAt, 'nx-pill-cell', null, true);
         this._pPct = label('--', 'nx-pill-pct');
-        this._sCells = new Cells(PANEL_CELLS, () => P.swap, 'nx-pill-cell');
+        this._sCells = new Cells(PANEL_CELLS, () => P.swap, 'nx-pill-cell', null, true);
         this._sPct = label('--', 'nx-pill-pct');
         pill.add_child(this._dot);
         pill.add_child(label('RAM', 'nx-pill-key'));
         pill.add_child(this._pCells.actor);
         pill.add_child(this._pPct);
-        pill.add_child(label('SWAP', 'nx-pill-key nx-pill-key2'));
+        pill.add_child(label('SWP', 'nx-pill-key nx-pill-key2'));
         pill.add_child(this._sCells.actor);
         pill.add_child(this._sPct);
         // CPU in the pill (hud_cpu in the config); boxes turn yellow / red at cpu_warn / cpu_crit
         this._cKey = label('CPU', 'nx-pill-key nx-pill-key2');
-        this._cCells = new Cells(PANEL_CELLS, auroraAt, 'nx-pill-cell');
+        this._cCells = new Cells(PANEL_CELLS, auroraAt, 'nx-pill-cell', null, true);
         this._cPct = label('--', 'nx-pill-pct');
         pill.add_child(this._cKey);
         pill.add_child(this._cCells.actor);
         pill.add_child(this._cPct);
+        // a crowded panel squeezes its buttons; never let the pill's text turn into "R…"
+        for (const l of pill.get_children())
+            if (l instanceof St.Label)
+                l.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         this.add_child(pill);
 
         // ---- drop-down
