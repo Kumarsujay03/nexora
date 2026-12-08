@@ -4,6 +4,6 @@
   "description": "Top-bar memory telemetry for the Nexora memory guard: RAM, swap, zram, stalls, top apps and recent actions, in a HUD drop-down. Requires the nexora service.",
   "shell-version": ["45", "46", "47", "48", "49", "50"],
   "url": "https://github.com/Kumarsujay03/nexora",
-  "version": 2,
-  "version-name": "1.1.0"
+  "version": 3,
+  "version-name": "1.2.0"
 }

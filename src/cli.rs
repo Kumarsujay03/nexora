@@ -170,6 +170,17 @@ fn status(p: &Paint) -> i32 {
             String::new()
         }
     );
+    let cpu_pct = crate::cpu::sample_pct(300);
+    let temp = crate::cpu::temp()
+        .map(|t| format!("   {t:.0} °C"))
+        .unwrap_or_default();
+    println!(
+        "   {}  {}  {:>5.1}%{}",
+        p.dim("CPU  "),
+        bar(p, cpu_pct, 24, cfg.cpu_warn, cfg.cpu_crit),
+        cpu_pct,
+        temp
+    );
     if cfg.squeeze {
         println!(
             "   {}  on: idle apps (unused {} min) move cold memory to zram when RAM ≥ {}%",

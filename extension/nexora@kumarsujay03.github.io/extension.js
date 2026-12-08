@@ -222,6 +222,13 @@ class NexoraIndicator extends PanelMenu.Button {
         pill.add_child(label('SWAP', 'nx-pill-key nx-pill-key2'));
         pill.add_child(this._sCells.actor);
         pill.add_child(this._sPct);
+        // CPU in the pill (hud_cpu in the config); boxes turn yellow / red at cpu_warn / cpu_crit
+        this._cKey = label('CPU', 'nx-pill-key nx-pill-key2');
+        this._cCells = new Cells(PANEL_CELLS, auroraAt, 'nx-pill-cell');
+        this._cPct = label('--', 'nx-pill-pct');
+        pill.add_child(this._cKey);
+        pill.add_child(this._cCells.actor);
+        pill.add_child(this._cPct);
         this.add_child(pill);
 
         // ---- drop-down
@@ -294,6 +301,7 @@ class NexoraIndicator extends PanelMenu.Button {
             ['ram', 'RAM', auroraAt],
             ['swap', 'Swap', () => P.swap],
             ['stall', 'Lag', auroraAt],
+            ['cpu', 'CPU', auroraAt],
         ]) {
             const box = new St.BoxLayout({...VERTICAL, style_class: 'nx-gauge'});
             const top = new St.BoxLayout();
@@ -435,7 +443,7 @@ class NexoraIndicator extends PanelMenu.Button {
         this._dialBox.visible = key === 'aurora';
         this._bigBox.visible = key === 'dusk';
         this._themeBtn.label = `Theme: ${P.name}`;
-        const all = [this._pCells, this._sCells, this._capsule, ...Object.values(this._g).map(g => g.cells), ...this._apps.map(a => a.cells)];
+        const all = [this._pCells, this._sCells, this._cCells, this._capsule, ...Object.values(this._g).map(g => g.cells), ...this._apps.map(a => a.cells)];
         all.forEach(c => c.repaint());
         this._dial.queue_repaint();
         if (save) {
@@ -526,6 +534,8 @@ class NexoraIndicator extends PanelMenu.Button {
             this._sPct.text = '';
             this._pCells.set(0, {warn: 85, act: 92});
             this._sCells.set(0, {warn: 85, act: 92});
+            this._cPct.text = '';
+            this._cCells.set(0, {warn: 85, act: 92});
             this._setLevel(this._dot, 'nx-off');
             this._breathe(false);
             this._chip.text = 'Offline';
@@ -541,8 +551,17 @@ class NexoraIndicator extends PanelMenu.Button {
             this._pCells.set(s.ram.pct, t);
             this._sPct.text = `${Math.round(s.swap.pct)}%`;
             this._sCells.set(s.swap.pct, t);
-            this._setLevel(this._dot, lvl);
-            this._breathe(s.level !== 'ok');
+            const cpu = s.cpu ?? {pct: 0, level: 'ok', warn: 90, crit: 95, hud: false};
+            const ct = {warn: cpu.warn, act: cpu.crit};
+            for (const a of [this._cKey, this._cCells.actor, this._cPct])
+                a.visible = !!cpu.hud;
+            this._cPct.text = `${Math.round(cpu.pct)}%`;
+            this._cCells.set(cpu.pct, ct);
+            const rank = {'nx-ok': 0, 'nx-warn': 1, 'nx-crit': 2};
+            const clvl = {ok: 'nx-ok', warn: 'nx-warn', crit: 'nx-crit'}[cpu.level] ?? 'nx-ok';
+            const worst = rank[clvl] > rank[lvl] ? clvl : lvl;
+            this._setLevel(this._dot, worst);
+            this._breathe(worst !== 'nx-ok');
         }
         if (!this.menu.isOpen)
             return;
@@ -575,6 +594,10 @@ class NexoraIndicator extends PanelMenu.Button {
         this._g.stall.cells.set(Math.min(100, s.psi.some * 2), {warn: 30, act: 50});
         // Lag = memory pressure: % of the last 10 s that apps waited for memory
         this._g.stall.val.text = `${s.psi.some.toFixed(1)} % waiting`;
+        if (s.cpu) {
+            this._g.cpu.cells.set(s.cpu.pct, {warn: s.cpu.warn, act: s.cpu.crit});
+            this._g.cpu.val.text = `${s.cpu.pct.toFixed(0)} %` + (s.cpu.temp !== null ? ` · ${s.cpu.temp} °C` : '');
+        }
 
         // chips
         if (s.zram && s.zram.orig > 64 * MIB && s.zram.used > 0)
@@ -589,7 +612,9 @@ class NexoraIndicator extends PanelMenu.Button {
         this._setLevel(this._focusChip, s.sees_focus ? 'nx-ok' : 'nx-warn');
 
         // apps
-        const apps = (s.apps || []).filter(a => a.kind !== 'service').slice(0, APP_ROWS);
+        const apps = (s.apps || []).filter(a => a.kind !== 'service')
+            .sort((a, b) => (b.unattended > 0) - (a.unattended > 0))
+            .slice(0, APP_ROWS);
         const max = Math.max(1, ...apps.map(a => a.ram + a.swap));
         this._apps.forEach((slot, i) => {
             const a = apps[i];
@@ -604,14 +629,17 @@ class NexoraIndicator extends PanelMenu.Button {
             const cost = a.ram + a.swap;
             slot.ini.text = (a.name[0] || '?').toUpperCase();
             slot.name.text = a.name;
-            slot.size.text = human(cost);
+            // a flagged app shows only its CPU, so the row has room for the tag
+            slot.size.text = a.unattended > 0 ? `${Math.round(a.cpu)}% CPU` : (a.cpu >= 5 ? `${Math.round(a.cpu)}% CPU · ` : '') + human(cost);
             slot.cells.set(cost / max * 100, t);
             const manageable = a.kind === 'app' && !a.protected;
             slot.freeze.visible = manageable && (!a.focused || a.frozen);
             slot.freeze.label = a.frozen ? 'Wake' : 'Freeze';
             slot.close.visible = manageable;
             let tag = '', tagClass = '';
-            if (a.frozen) {
+            if (a.unattended > 0) {
+                tag = `Unused ${a.unattended} min`; tagClass = 'nx-tag-hog';
+            } else if (a.frozen) {
                 tag = 'Frozen'; tagClass = 'nx-tag-frozen';
             } else if (a.focused) {
                 tag = a.protected ? 'In use · protected' : 'In use'; tagClass = 'nx-tag-ok';
@@ -622,7 +650,11 @@ class NexoraIndicator extends PanelMenu.Button {
             }
             slot.tag.text = tag;
             slot.tag.visible = !!tag;
-            for (const c of ['nx-tag-frozen', 'nx-tag-ok', 'nx-tag-muted'])
+            if (a.unattended > 0)
+                slot.row.add_style_class_name('nx-row-hog');
+            else
+                slot.row.remove_style_class_name('nx-row-hog');
+            for (const c of ['nx-tag-frozen', 'nx-tag-ok', 'nx-tag-muted', 'nx-tag-hog'])
                 slot.tag.remove_style_class_name(c);
             if (tagClass)
                 slot.tag.add_style_class_name(tagClass);
@@ -648,9 +680,9 @@ class NexoraIndicator extends PanelMenu.Button {
             let lv = 'nx-ok';
             if (/froze|woke|frozen|squeezed/.test(tx))
                 lv = 'nx-frozen';
-            else if (/closed|critical|failed|rescue/.test(tx))
+            else if (/closed|critical|failed|rescue|cpu crit/.test(tx))
                 lv = 'nx-crit';
-            else if (/warning|act:|paused|dry-run/.test(tx))
+            else if (/warning|act:|paused|dry-run|cpu warn|unattended/.test(tx))
                 lv = 'nx-warn';
             for (const c of ['nx-ok', 'nx-warn', 'nx-crit', 'nx-frozen'])
                 r.dot.remove_style_class_name(c);

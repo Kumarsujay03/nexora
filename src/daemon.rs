@@ -11,6 +11,7 @@
 
 use crate::act;
 use crate::config::Config;
+use crate::cpu::{CpuLevel, CpuWatch};
 use crate::notify;
 use crate::squeeze::Squeezer;
 use crate::state::{self, Snapshot};
@@ -137,6 +138,7 @@ pub fn run() -> i32 {
     let mut woken: HashMap<String, i64> = HashMap::new();
     let mut last_action: i64 = 0;
     let mut sq = Squeezer::new(sys::now());
+    let mut cpu = CpuWatch::new();
 
     loop {
         let t = mtime();
@@ -273,6 +275,72 @@ pub fn run() -> i32 {
             }
         }
 
+        // CPU: alert when it stays high, and favour the app you are using.
+        cpu.observe(&groups);
+        cpu.boost(&groups, cfg.cpu_boost && sees_focus);
+        if let Some(clvl) = cpu.check(&cfg, now) {
+            let busy = cpu.busiest(&groups);
+            let names = busy
+                .iter()
+                .take(3)
+                .map(|(g, p)| format!("{} {p:.0}%", g.name))
+                .collect::<Vec<_>>()
+                .join(" · ");
+            let temp = crate::cpu::temp()
+                .map(|t| format!(", {t:.0} °C"))
+                .unwrap_or_default();
+            if clvl == CpuLevel::Ok {
+                state::push_event(&format!("CPU back to normal ({:.0}%{temp})", cpu.pct));
+            } else {
+                let head = format!(
+                    "CPU {:.0}%{temp}: {}",
+                    cpu.pct,
+                    if clvl == CpuLevel::Crit {
+                        "very high"
+                    } else {
+                        "high"
+                    }
+                );
+                state::push_event(&format!("cpu {}: {head} ({names})", clvl.as_str()));
+                if cfg.notify && !paused {
+                    // offer to freeze the busiest app you are not using
+                    let btn: Vec<(String, String)> = busy
+                        .iter()
+                        .find(|(g, _)| g.killable() && !g.focused && !g.frozen)
+                        .map(|(g, _)| {
+                            vec![(format!("freeze:{}", g.key), format!("Freeze {}", g.name))]
+                        })
+                        .unwrap_or_default();
+                    notify::send(
+                        &head,
+                        &format!("Busiest: {names}"),
+                        clvl == CpuLevel::Crit,
+                        &btn,
+                    );
+                }
+            }
+        }
+
+        for g in cpu.track_unattended(&groups, &cfg, now) {
+            let pct = cpu.app_pct.get(&g.key).copied().unwrap_or(0.0);
+            let msg = format!(
+                "{} has used {pct:.0}% CPU for {} min while you weren't using it",
+                g.name, cfg.cpu_unattended_mins
+            );
+            state::push_event(&format!("busy, unattended: {msg}"));
+            if cfg.notify && !paused {
+                notify::send(
+                    &format!("{} is busy in the background", g.name),
+                    &format!("{msg}. Close it if you don't need it."),
+                    false,
+                    &[
+                        (format!("close:{}", g.key), format!("Close {}", g.name)),
+                        (format!("freeze:{}", g.key), "Freeze".to_string()),
+                    ],
+                );
+            }
+        }
+
         // Idle-app squeeze: move cold memory of unused apps into zram early, one app
         // at a time. Harmless (nothing stops), so it also runs in the dry-run week;
         // never in notify-only mode, while paused, or without knowing the app in use.
@@ -337,6 +405,7 @@ pub fn run() -> i32 {
             paused_until: if paused { paused_until } else { 0 },
             sees_focus,
             squeezed: sq.total,
+            cpu: &cpu,
             cfg: &cfg,
             groups: &groups,
         });

@@ -4,6 +4,7 @@
 mod act;
 mod cli;
 mod config;
+mod cpu;
 mod daemon;
 mod notify;
 mod squeeze;

@@ -93,6 +93,7 @@ pub struct Snapshot<'a> {
     pub paused_until: i64,
     pub sees_focus: bool,
     pub squeezed: u64,
+    pub cpu: &'a crate::cpu::CpuWatch,
     pub cfg: &'a Config,
     pub groups: &'a [Group],
 }
@@ -118,17 +119,30 @@ pub fn write(s: &Snapshot) {
     }
     let _ = write!(
         o,
-        "\"squeezed\":{},\"squeeze\":{},\"psi\":{{\"some\":{:.2},\"full\":{:.2}}},\"thresholds\":{{\"warn\":{},\"act\":{},\"rescue\":{}}},\"apps\":[",
-        s.squeezed, s.cfg.squeeze, s.psi.some, s.psi.full, s.cfg.warn, s.cfg.act, s.cfg.rescue
+        "\"squeezed\":{},\"squeeze\":{},\"cpu\":{{\"pct\":{:.1},\"temp\":{},\"level\":\"{}\",\"warn\":{},\"crit\":{},\"hud\":{}}},\"psi\":{{\"some\":{:.2},\"full\":{:.2}}},\"thresholds\":{{\"warn\":{},\"act\":{},\"rescue\":{}}},\"apps\":[",
+        s.squeezed, s.cfg.squeeze,
+        s.cpu.pct, crate::cpu::temp().map(|t| format!("{t:.0}")).unwrap_or("null".into()), s.cpu.alerted.as_str(), s.cfg.cpu_warn, s.cfg.cpu_crit, s.cfg.hud_cpu,
+        s.psi.some, s.psi.full, s.cfg.warn, s.cfg.act, s.cfg.rescue
     );
-    for (i, g) in s.groups.iter().take(8).enumerate() {
+    // top 8 by memory, plus any app flagged as busy while unattended
+    let now = sys::now();
+    let shown: Vec<&Group> = s
+        .groups
+        .iter()
+        .enumerate()
+        .filter(|(i, g)| *i < 8 || s.cpu.unattended_mins(&g.key, s.cfg, now).is_some())
+        .map(|(_, g)| g)
+        .collect();
+    for (i, g) in shown.into_iter().enumerate() {
         if i > 0 {
             o.push(',');
         }
         let _ = write!(
             o,
-            "{{\"key\":\"{}\",\"name\":\"{}\",\"kind\":\"{}\",\"ram\":{},\"swap\":{},\"browser\":{},\"protected\":{},\"frozen\":{},\"focused\":{}}}",
-            esc(&g.key), esc(&g.name), g.kind.as_str(), g.ram, g.swap, g.browser, g.protected, g.frozen, g.focused
+            "{{\"key\":\"{}\",\"name\":\"{}\",\"kind\":\"{}\",\"ram\":{},\"swap\":{},\"browser\":{},\"protected\":{},\"frozen\":{},\"focused\":{},\"cpu\":{:.0},\"unattended\":{}}}",
+            esc(&g.key), esc(&g.name), g.kind.as_str(), g.ram, g.swap, g.browser, g.protected, g.frozen, g.focused,
+            s.cpu.app_pct.get(&g.key).copied().unwrap_or(0.0),
+            s.cpu.unattended_mins(&g.key, s.cfg, now).unwrap_or(0)
         );
     }
     o.push_str("],\"events\":[");

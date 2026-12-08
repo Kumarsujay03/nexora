@@ -22,6 +22,13 @@ pub struct Config {
     pub squeeze_ram: f64,
     pub squeeze_idle: i64,
     pub squeeze_mb: u64,
+    pub cpu_warn: f64,
+    pub cpu_crit: f64,
+    pub cpu_alert_secs: i64,
+    pub cpu_boost: bool,
+    pub cpu_unattended_pct: f64,
+    pub cpu_unattended_mins: i64,
+    pub hud_cpu: bool,
     pub protect: Vec<String>,
     pub browsers: Vec<String>,
 }
@@ -36,6 +43,25 @@ const ALWAYS_PROTECTED: &[&str] = &[
     "pipewire",
     "wireplumber",
 ];
+
+const CPU_BLOCK: &str = r#"
+# CPU: Nexora only watches and tells you; it never closes or limits an app on its
+# own. A yellow alert when the whole CPU stays at or above cpu_warn % for
+# cpu_alert_secs seconds, a red one at cpu_crit %, naming the busiest apps.
+cpu_warn = 90
+cpu_crit = 95
+cpu_alert_secs = 30
+# An app that keeps using at least cpu_unattended_pct % of one core for
+# cpu_unattended_mins minutes while you are not using it is highlighted in the HUD
+# and you get one notification offering to close or freeze it. Protected apps and
+# terminals (where AI agents run on purpose) are never flagged.
+cpu_unattended_pct = 50
+cpu_unattended_mins = 5
+# Optional: give the app you are using 4x the CPU share of background apps while
+# the CPU is busy (nothing is slowed when it is idle). Off unless you turn it on.
+cpu_boost = false
+hud_cpu = true       # show CPU use in the top-bar pill
+"#;
 
 const SQUEEZE_BLOCK: &str = r#"
 # Idle-app squeeze: while RAM is above squeeze_ram %, push the unused memory of
@@ -85,6 +111,23 @@ squeeze_ram = 60     # % RAM before squeezing starts
 squeeze_idle = 10    # minutes an app must be unused (and nearly idle on CPU)
 squeeze_mb = 256     # at most this much per app, once every 10 minutes
 
+# CPU: Nexora only watches and tells you; it never closes or limits an app on its
+# own. A yellow alert when the whole CPU stays at or above cpu_warn % for
+# cpu_alert_secs seconds, a red one at cpu_crit %, naming the busiest apps.
+cpu_warn = 90
+cpu_crit = 95
+cpu_alert_secs = 30
+# An app that keeps using at least cpu_unattended_pct % of one core for
+# cpu_unattended_mins minutes while you are not using it is highlighted in the HUD
+# and you get one notification offering to close or freeze it. Protected apps and
+# terminals (where AI agents run on purpose) are never flagged.
+cpu_unattended_pct = 50
+cpu_unattended_mins = 5
+# Optional: give the app you are using 4x the CPU share of background apps while
+# the CPU is busy (nothing is slowed when it is idle). Off unless you turn it on.
+cpu_boost = false
+hud_cpu = true       # show CPU use in the top-bar pill
+
 # Never closed automatically or from the HUD. Matched against app and scope names.
 protect = ["claude", "code", "cursor", "gnome-terminal", "ptyxis", "kgx", "console",
            "gnome-text-editor", "nautilus", "obs", "zoom"]
@@ -116,6 +159,13 @@ impl Default for Config {
             squeeze_ram: 60.0,
             squeeze_idle: 10,
             squeeze_mb: 256,
+            cpu_warn: 90.0,
+            cpu_crit: 95.0,
+            cpu_alert_secs: 30,
+            cpu_boost: false,
+            cpu_unattended_pct: 50.0,
+            cpu_unattended_mins: 5,
+            hud_cpu: true,
             protect: [
                 "claude",
                 "code",
@@ -176,8 +226,17 @@ impl Config {
     pub fn upgrade() {
         let p = sys::config_path();
         if let Ok(text) = fs::read_to_string(&p) {
+            let mut text = text.trim_end().to_string();
+            let before = text.len();
+            // configs from older versions lack these blocks: append them, with comments
             if !text.contains("squeeze") {
-                let _ = fs::write(&p, format!("{}\n{}", text.trim_end(), SQUEEZE_BLOCK));
+                text = format!("{text}\n{SQUEEZE_BLOCK}");
+            }
+            if !text.contains("cpu_warn") {
+                text = format!("{}\n{CPU_BLOCK}", text.trim_end());
+            }
+            if text.len() != before {
+                let _ = fs::write(&p, text);
             }
         }
     }
@@ -279,6 +338,28 @@ impl Config {
                     Some(x) => c.squeeze_idle = (x as i64).max(1),
                     None => bad = true,
                 },
+                "cpu_warn" => match num() {
+                    Some(x) => c.cpu_warn = x.clamp(50.0, 100.0),
+                    None => bad = true,
+                },
+                "cpu_crit" => match num() {
+                    Some(x) => c.cpu_crit = x.clamp(50.0, 100.0),
+                    None => bad = true,
+                },
+                "cpu_alert_secs" => match num() {
+                    Some(x) => c.cpu_alert_secs = (x as i64).clamp(5, 600),
+                    None => bad = true,
+                },
+                "cpu_boost" => c.cpu_boost = v == "true",
+                "cpu_unattended_pct" => match num() {
+                    Some(x) => c.cpu_unattended_pct = x.clamp(5.0, 1600.0),
+                    None => bad = true,
+                },
+                "cpu_unattended_mins" => match num() {
+                    Some(x) => c.cpu_unattended_mins = (x as i64).clamp(1, 240),
+                    None => bad = true,
+                },
+                "hud_cpu" => c.hud_cpu = v != "false",
                 "squeeze_mb" => match num() {
                     Some(x) => c.squeeze_mb = (x as u64).clamp(16, 4096),
                     None => bad = true,

@@ -463,7 +463,10 @@ impl Scanner {
         let mut key = exe_name(pid)?;
         // Interpreters and launchers say nothing about the app: use the scope name.
         let base = key.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.');
-        if GENERIC_EXE.contains(&key.as_str()) || GENERIC_EXE.contains(&base) {
+        if GENERIC_EXE.contains(&key.as_str())
+            || GENERIC_EXE.contains(&base)
+            || key.contains("crashpad")
+        {
             key = scope_label(name);
         }
         if key == "microsoft-edge" {

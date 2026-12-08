@@ -83,6 +83,16 @@ and each app's cgroup. *Overall memory* is (RAM used + swap used) / (RAM + swap)
 
 When memory is back under 75 %, everything Nexora froze wakes up again.
 
+### CPU
+
+Nexora also watches the processor, and only watches: it never closes or limits an
+app because of CPU. A yellow alert comes when the CPU stays at or above 90 % for 30 s,
+a red one at 95 %, naming the busiest apps. An app that keeps using at least half a
+core for 5 minutes while you are not using it is highlighted in the HUD and you get one
+notification offering to close or freeze it; protected apps and terminals (where AI
+agents run on purpose) are never flagged. The HUD shows CPU use and temperature, and
+the top bar shows CPU next to RAM and swap.
+
 ### Idle-app squeeze
 
 Before any of that, while RAM is above **60 %**, Nexora looks for an app you

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+- **CPU watch.** Nexora now watches the processor too, and only watches: it never closes, freezes or limits an app on its own because of CPU.
+- A **yellow alert** when the whole CPU stays at or above 90 % for 30 seconds, a **red alert** at 95 %, naming the busiest apps and offering to freeze one you are not using. Short spikes never alert. Settings `cpu_warn`, `cpu_crit`, `cpu_alert_secs`.
+- **Busy while unused:** an app that keeps using at least half a core for 5 minutes while you are not using it is highlighted in the HUD ("Unused 7 min", with its CPU %) and you get one notification with Close and Freeze buttons. Protected apps and terminals, where AI agents run on purpose, are never flagged. Settings `cpu_unattended_pct`, `cpu_unattended_mins`.
+- HUD: a **CPU gauge** with the CPU temperature, CPU % on each app row, and CPU in the top-bar pill next to RAM and swap (`hud_cpu = false` hides it there). The top-bar icon takes the worse of the memory and CPU levels.
+- `nexora status` has a CPU line with the temperature.
+- Optional `cpu_boost = true` gives the app you are using 4x the CPU share of background apps while the CPU is busy (off by default; set through systemd, reset at logout).
+- Existing configs get the new settings added automatically, with comments.
+- Fix: browsers whose oldest process is a crash-report helper (e.g. Edge's `msedge_crashpad_handler`) are named correctly again.
+
 ## 1.1.1
 
 - **The installer offers zram.** On a first install it checks whether this system can use zram (compressed swap in RAM): systemd, kernel support, a supported package manager (apt, dnf, pacman, zypper), 100 MB free disk space and at least 1 GB of RAM, and not inside a container. If it can, it explains what zram does, shows the size for this machine (half the RAM, at most 8 GB) and asks once: `Set it up now? [Y/n]`. It needs your password once.
