@@ -27,13 +27,13 @@ fake() {  # fake <name>: a 9.9.9 "release" in $home/<name>
 }
 
 out=$(NEXORA_UPDATE_BASE=$(fake wrongkey) "$n" update 2>&1) && { echo "update with a foreign key succeeded!"; exit 1; }
-echo "$out" | grep -q "signature check failed" || { echo "$out"; exit 1; }
+grep -q "signature check failed" <<< "$out" || { echo "$out"; exit 1; }
 
 base=$(fake badsum)
 echo "0000000000000000000000000000000000000000000000000000000000000000  x" > "$home/badsum/v9.9.9/nexora-9.9.9-$arch.tar.gz.sha256"
 out=$(NEXORA_UPDATE_BASE=$base "$n" update 2>&1) && { echo "update with a bad checksum succeeded!"; exit 1; }
-echo "$out" | grep -q "checksum mismatch" || { echo "$out"; exit 1; }
+grep -q "checksum mismatch" <<< "$out" || { echo "$out"; exit 1; }
 
-NEXORA_UPDATE_BASE=$base "$n" update --check | grep -q "9.9.9 is available"
+grep -q "9.9.9 is available" <<< "$(NEXORA_UPDATE_BASE=$base "$n" update --check)"
 [ "$(sha256sum "$n")" = "$before" ] || { echo "binary changed after a refused update!"; exit 1; }
 echo "update refusal check passed"
