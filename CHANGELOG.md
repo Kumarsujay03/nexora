@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- HUD: a **smaller top-bar pill**, about 100 px narrower. Each gauge is now a slim 4-step vertical meter instead of a row of six boxes, and SWAP reads SWP.
+- Fix: on a crowded top bar the pill's labels no longer shrink to "R…" and "S…".
+
 ## 1.2.0
 
 - **CPU watch.** Nexora now watches the processor too, and only watches: it never closes, freezes or limits an app on its own because of CPU.
