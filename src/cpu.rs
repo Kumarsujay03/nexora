@@ -81,6 +81,10 @@ pub fn temp() -> Option<f64> {
     Some(v / 1000.0)
 }
 
+fn ncpu() -> f64 {
+    std::thread::available_parallelism().map_or(1, |n| n.get()) as f64
+}
+
 /// Total CPU use over `ms` milliseconds (for one-shot commands).
 pub fn sample_pct(ms: u64) -> f64 {
     let a = proc_stat();
@@ -190,6 +194,11 @@ impl CpuWatch {
             }
         }
         None
+    }
+
+    /// An app's CPU as a share of the whole processor (all cores), like the total.
+    pub fn share(&self, key: &str) -> f64 {
+        self.app_pct.get(key).copied().unwrap_or(0.0) / ncpu()
     }
 
     /// Apps sorted by CPU use, busiest first.

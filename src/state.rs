@@ -141,7 +141,7 @@ pub fn write(s: &Snapshot) {
             o,
             "{{\"key\":\"{}\",\"name\":\"{}\",\"kind\":\"{}\",\"ram\":{},\"swap\":{},\"browser\":{},\"protected\":{},\"frozen\":{},\"focused\":{},\"cpu\":{:.0},\"unattended\":{}}}",
             esc(&g.key), esc(&g.name), g.kind.as_str(), g.ram, g.swap, g.browser, g.protected, g.frozen, g.focused,
-            s.cpu.app_pct.get(&g.key).copied().unwrap_or(0.0),
+            s.cpu.share(&g.key),
             s.cpu.unattended_mins(&g.key, s.cfg, now).unwrap_or(0)
         );
     }

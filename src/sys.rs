@@ -25,6 +25,8 @@ pub struct Tm {
 extern "C" {
     fn getuid() -> u32;
     fn kill(pid: i32, sig: i32) -> i32;
+    #[link_name = "signal"]
+    fn c_signal(sig: i32, handler: usize) -> usize;
     fn mlockall(flags: i32) -> i32;
     fn localtime_r(t: *const i64, out: *mut Tm) -> *mut Tm;
 }
@@ -33,6 +35,12 @@ pub const SIGTERM: i32 = 15;
 pub const SIGKILL: i32 = 9;
 pub const GIB: f64 = 1024.0 * 1024.0 * 1024.0;
 pub const MIB: u64 = 1024 * 1024;
+
+/// Die quietly on a closed pipe (`nexora top | head`) like other CLI tools,
+/// instead of Rust's default of panicking on the next print.
+pub fn default_sigpipe() {
+    unsafe { c_signal(13, 0) }; // SIGPIPE -> SIG_DFL
+}
 
 pub fn uid() -> u32 {
     unsafe { getuid() }

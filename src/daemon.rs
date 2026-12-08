@@ -283,7 +283,7 @@ pub fn run() -> i32 {
             let names = busy
                 .iter()
                 .take(3)
-                .map(|(g, p)| format!("{} {p:.0}%", g.name))
+                .map(|(g, _)| format!("{} {:.0}%", g.name, cpu.share(&g.key)))
                 .collect::<Vec<_>>()
                 .join(" · ");
             let temp = crate::cpu::temp()
@@ -322,7 +322,7 @@ pub fn run() -> i32 {
         }
 
         for g in cpu.track_unattended(&groups, &cfg, now) {
-            let pct = cpu.app_pct.get(&g.key).copied().unwrap_or(0.0);
+            let pct = cpu.share(&g.key); // of the whole processor, like the CPU gauge
             let msg = format!(
                 "{} has used {pct:.0}% CPU for {} min while you weren't using it",
                 g.name, cfg.cpu_unattended_mins

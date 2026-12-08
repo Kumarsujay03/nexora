@@ -13,6 +13,7 @@ mod sys;
 mod update;
 
 fn main() {
+    sys::default_sigpipe();
     let args: Vec<String> = std::env::args().skip(1).collect();
     std::process::exit(cli::run(args));
 }

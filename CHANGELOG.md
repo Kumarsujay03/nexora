@@ -7,6 +7,8 @@
 - **Busy while unused:** an app that keeps using at least half a core for 5 minutes while you are not using it is highlighted in the HUD ("Unused 7 min", with its CPU %) and you get one notification with Close and Freeze buttons. Protected apps and terminals, where AI agents run on purpose, are never flagged. Settings `cpu_unattended_pct`, `cpu_unattended_mins`.
 - HUD: a **CPU gauge** with the CPU temperature, CPU % on each app row, and CPU in the top-bar pill next to RAM and swap (`hud_cpu = false` hides it there). The top-bar icon takes the worse of the memory and CPU levels.
 - `nexora status` has a CPU line with the temperature.
+- An app's CPU is shown as a share of the whole processor (all cores), the same scale as the CPU gauge, so the numbers add up. (Measured per core, an app using 1.5 cores would show 150 %.)
+- `nexora top | head` and similar pipes no longer crash the command when the reader stops early.
 - Optional `cpu_boost = true` gives the app you are using 4x the CPU share of background apps while the CPU is busy (off by default; set through systemd, reset at logout).
 - Existing configs get the new settings added automatically, with comments.
 - Fix: browsers whose oldest process is a crash-report helper (e.g. Edge's `msedge_crashpad_handler`) are named correctly again.
