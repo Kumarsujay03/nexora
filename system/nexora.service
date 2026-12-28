@@ -7,6 +7,8 @@ PartOf=graphical-session.target
 [Service]
 Type=exec
 ExecStart=%h/.local/bin/nexora daemon
+# never leave apps frozen when the daemon stops or crashes
+ExecStopPost=-%h/.local/bin/nexora thaw --all
 Restart=on-failure
 RestartSec=5
 # Nexora must never become the problem: hard cap, and never swapped out.

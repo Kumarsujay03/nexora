@@ -701,6 +701,7 @@ class NexoraIndicator extends PanelMenu.Button {
 
     destroy() {
         this._gone = true;
+        this._dial.adj.remove_transition('value'); // an ease in flight would repaint a disposed dial
         this._dot.remove_all_transitions();
         for (const id of this._armed.values())
             GLib.source_remove(id);
